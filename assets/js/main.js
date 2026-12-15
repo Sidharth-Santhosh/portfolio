@@ -464,9 +464,9 @@ const contactForm = document.getElementById('contact-form');
 const contactStatus = document.getElementById('contact-message');
 
 const EMAILJS_CONFIG = {
-   serviceId: 'YOUR_SERVICE_ID',
-   templateId: 'YOUR_TEMPLATE_ID',
-   publicKey: 'YOUR_PUBLIC_KEY'
+   serviceId: 'service_frej9ma',
+   templateId: 'template_r6q25vj',
+   publicKey: '-7McOd3rLvig3Chrz'
 };
 
 const setStatus = (text, type) => {
@@ -509,7 +509,7 @@ if (contactForm) {
                EMAILJS_CONFIG.serviceId,
                EMAILJS_CONFIG.templateId,
                '#contact-form',
-               EMAILJS_CONFIG.publicKey
+               { publicKey: EMAILJS_CONFIG.publicKey }
             )
             .then(() => {
                setStatus('Message sent successfully. Thank you for reaching out!', 'is-success');
