@@ -269,6 +269,12 @@ const handleScroll = () => {
       scrollProgressEl.style.transform = `scaleX(${progress})`;
    }
 
+   if (!prefersReducedMotion) {
+      const heroTransition = Math.min(1, Math.max(0, scrollY / (window.innerHeight * 0.85)));
+      document.documentElement.style.setProperty('--hero-scroll', heroTransition.toFixed(4));
+      document.documentElement.style.setProperty('--scroll-px', scrollY.toFixed(1));
+   }
+
    if (header) header.classList.toggle('bg-header', scrollY >= 32);
    if (scrollUpBtn) scrollUpBtn.classList.toggle('show-scroll', scrollY >= 380);
 
@@ -549,6 +555,7 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 /*=============== SMOOTH INTERSECTION REVEAL TRANSITIONS ===============*/
 const revealGroups = [
    '.home__content',
+   '.home__photo-col',
    '.home__visual',
    '.quick-card',
    '.section__header',
