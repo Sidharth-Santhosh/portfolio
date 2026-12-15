@@ -1,0 +1,23 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <rect x="28" y="24" width="584" height="332" rx="14" fill="#181818" stroke="#2C2C2C"/>
+  <!-- Event cards -->
+  <text x="54" y="60" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="#E8F5EE">Event Operations Hub</text>
+  <rect x="54" y="84" width="256" height="114" rx="12" fill="#1D1A1A" stroke="#E1443D" stroke-opacity="0.4"/>
+  <rect x="74" y="104" width="70" height="22" rx="11" fill="#1E3027"/>
+  <text x="109" y="119" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#E1443D">Schedule</text>
+  <rect x="74" y="140" width="180" height="10" rx="5" fill="#B5C4BC"/>
+  <rect x="74" y="160" width="140" height="8" rx="4" fill="#35463E"/>
+
+  <rect x="330" y="84" width="256" height="114" rx="12" fill="#1D1A1A" stroke="#2E2E2E"/>
+  <rect x="350" y="104" width="94" height="22" rx="11" fill="#1B241F"/>
+  <text x="397" y="119" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#9EB0A6">Registrations</text>
+  <rect x="350" y="140" width="190" height="10" rx="5" fill="#B5C4BC"/>
+  <rect x="350" y="160" width="120" height="8" rx="4" fill="#35463E"/>
+
+  <rect x="54" y="218" width="532" height="106" rx="12" fill="#141414" stroke="#1F2B25"/>
+  <rect x="76" y="242" width="148" height="10" rx="5" fill="#7D9186"/>
+  <rect x="76" y="266" width="480" height="8" rx="4" fill="#232E28"/>
+  <rect x="76" y="286" width="380" height="8" rx="4" fill="#232E28"/>
+</svg>

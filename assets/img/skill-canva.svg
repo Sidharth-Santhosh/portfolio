@@ -1,0 +1,11 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="canvaGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C4CC"/>
+      <stop offset="55%" stop-color="#4A6EE0"/>
+      <stop offset="100%" stop-color="#7D2AE8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="20" fill="url(#canvaGrad)"/>
+  <path d="M30.4 28.6C29.4 31.1 26.8 33.4 23.4 33.4C18.5 33.4 15.6 29.7 15.6 24.7C15.6 18.9 19.8 14.3 25.1 14.3C28.4 14.3 30.8 16.1 30.8 18.8C30.8 20.4 29.6 21.5 28.1 21.5C26.9 21.5 26 20.6 26.3 19.3C26.5 18.5 26.8 17.9 26.8 17.5C26.8 16.9 26.1 16.4 25.1 16.4C21.7 16.4 19.2 19.9 19.2 24.4C19.2 28.2 21.2 30.6 24.2 30.6C26.7 30.6 28.3 29 29.1 27.6C29.4 27.1 30.7 27.6 30.4 28.6Z" fill="#FFFFFF"/>
+</svg>

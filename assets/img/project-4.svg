@@ -1,0 +1,17 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <!-- Stacked certificate sheets -->
+  <rect x="148" y="70" width="380" height="250" rx="14" fill="#101613" stroke="#1F2B25"/>
+  <rect x="128" y="56" width="380" height="250" rx="14" fill="#131A17" stroke="#26342D"/>
+  <rect x="108" y="42" width="380" height="250" rx="14" fill="#1E1A1A" stroke="#E1443D" stroke-opacity="0.45"/>
+  <rect x="126" y="60" width="344" height="214" rx="8" stroke="#27362E" stroke-dasharray="4 4"/>
+  <circle cx="298" cy="112" r="22" fill="#1A2921" stroke="#E1443D" stroke-opacity="0.6"/>
+  <path d="M290 112L296 118L308 106" stroke="#E1443D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="210" y="152" width="176" height="12" rx="6" fill="#E8F5EE" fill-opacity="0.85"/>
+  <rect x="184" y="176" width="228" height="8" rx="4" fill="#3B4D44"/>
+  <rect x="220" y="196" width="156" height="8" rx="4" fill="#3B4D44"/>
+  <!-- Python badge -->
+  <rect x="440" y="294" width="144" height="36" rx="10" fill="#1F1B1B" stroke="#2C3D34"/>
+  <text x="512" y="316" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="500" fill="#E1443D">Batch Export · .py</text>
+</svg>

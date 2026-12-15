@@ -1,0 +1,32 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <rect x="28" y="24" width="584" height="332" rx="14" fill="#181818" stroke="#2C2C2C"/>
+  <!-- Sidebar -->
+  <rect x="28" y="24" width="150" height="332" rx="14" fill="#141414"/>
+  <line x1="178" y1="24" x2="178" y2="356" stroke="#292929"/>
+  <rect x="46" y="48" width="114" height="30" rx="8" fill="#17231D" stroke="#E1443D" stroke-opacity="0.4"/>
+  <text x="103" y="67" text-anchor="middle" font-family="Syne, sans-serif" font-size="12" font-weight="700" fill="#E1443D">LEO AI</text>
+  <rect x="46" y="96" width="114" height="12" rx="6" fill="#1E2823"/>
+  <rect x="46" y="120" width="90" height="12" rx="6" fill="#18201C"/>
+  <rect x="46" y="144" width="102" height="12" rx="6" fill="#18201C"/>
+  <!-- Auth badge -->
+  <rect x="46" y="304" width="114" height="30" rx="8" fill="#1B1B1B" stroke="#25322B"/>
+  <circle cx="62" cy="319" r="6" fill="#FFA000"/>
+  <text x="76" y="323" font-family="Poppins, sans-serif" font-size="10" fill="#B5C4BC">Firebase Auth</text>
+
+  <!-- Chat bubbles -->
+  <rect x="280" y="64" width="296" height="46" rx="12" fill="#192820" stroke="#E1443D" stroke-opacity="0.35"/>
+  <text x="300" y="91" font-family="Poppins, sans-serif" font-size="12" fill="#E8F5EE">Explain React state vs Groq inference speed</text>
+
+  <rect x="208" y="132" width="320" height="84" rx="12" fill="#151C18" stroke="#232F29"/>
+  <circle cx="230" cy="154" r="8" fill="#E1443D" fill-opacity="0.2" stroke="#E1443D"/>
+  <rect x="250" y="149" width="180" height="10" rx="5" fill="#9EB0A6"/>
+  <rect x="250" y="169" width="252" height="8" rx="4" fill="#324139"/>
+  <rect x="250" y="185" width="210" height="8" rx="4" fill="#324139"/>
+
+  <!-- Prompt input bar -->
+  <rect x="208" y="290" width="368" height="44" rx="12" fill="#141414" stroke="#2E2E2E"/>
+  <text x="228" y="316" font-family="Poppins, sans-serif" font-size="11" fill="#708479">Ask Leo AI anything...</text>
+  <rect x="526" y="298" width="40" height="28" rx="8" fill="#E1443D"/>
+</svg>

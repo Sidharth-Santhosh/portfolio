@@ -1,0 +1,32 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <!-- Top window bar -->
+  <rect x="28" y="24" width="584" height="332" rx="14" fill="#181818" stroke="#2C2C2C"/>
+  <circle cx="52" cy="46" r="5" fill="#2B3932"/>
+  <circle cx="70" cy="46" r="5" fill="#2B3932"/>
+  <circle cx="88" cy="46" r="5" fill="#E1443D" fill-opacity="0.7"/>
+  <line x1="28" y1="68" x2="612" y2="68" stroke="#292929"/>
+  <!-- Multi-agent nodes diagram -->
+  <rect x="56" y="96" width="144" height="72" rx="10" fill="#1F1B1B" stroke="#E1443D" stroke-opacity="0.45"/>
+  <text x="128" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#E8F5EE">Energy Agent</text>
+  <text x="128" y="147" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#8FA398">Load &amp; Grid Monitor</text>
+
+  <rect x="248" y="96" width="144" height="72" rx="10" fill="#1F1B1B" stroke="#2B3A33"/>
+  <text x="320" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#E8F5EE">Coordinator</text>
+  <text x="320" y="147" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#8FA398">Multi-Agent Orchestrator</text>
+
+  <rect x="440" y="96" width="144" height="72" rx="10" fill="#1F1B1B" stroke="#E1443D" stroke-opacity="0.45"/>
+  <text x="512" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#E8F5EE">Maintenance</text>
+  <text x="512" y="147" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#8FA398">Predictive Diagnostics</text>
+
+  <line x1="200" y1="132" x2="248" y2="132" stroke="#E1443D" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="392" y1="132" x2="440" y2="132" stroke="#E1443D" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Telemetry waveform box -->
+  <rect x="56" y="196" width="528" height="130" rx="12" fill="#141414" stroke="#292929"/>
+  <path d="M80 288 C120 288, 136 238, 178 250 C220 262, 240 220, 286 232 C332 244, 356 276, 404 236 C444 204, 488 260, 558 228" stroke="#E1443D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="286" cy="232" r="5" fill="#E1443D"/>
+  <circle cx="404" cy="236" r="5" fill="#E1443D"/>
+  <text x="80" y="222" font-family="Poppins, sans-serif" font-size="11" fill="#8FA398">Industrial Sensor Telemetry &amp; Anomaly Stream</text>
+</svg>

@@ -1,60 +1,427 @@
-/*=============== SHOW & CLOSE MENU ===============*/
+/*=============== SHOW & CLOSE MOBILE MENU ===============*/
 const navMenu = document.getElementById('nav-menu'),
       navToggle = document.getElementById('nav-toggle'),
-      navClose = document.getElementById('nav-close')
+      navClose = document.getElementById('nav-close');
 
-/* Show menu */
-if(navToggle){
-   navToggle.addEventListener('click', () =>{
-      navMenu.classList.add('show-menu')
-   })
+const openMenu = () => {
+   if (!navMenu) return;
+   navMenu.classList.add('show-menu');
+   if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
+};
+
+const closeMenu = () => {
+   if (!navMenu) return;
+   navMenu.classList.remove('show-menu');
+   if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+};
+
+if (navToggle) {
+   navToggle.addEventListener('click', openMenu);
 }
 
-/* Hide menu */
-if(navClose){
-   navClose.addEventListener('click', () =>{
-      navMenu.classList.remove('show-menu')
-   })
+if (navClose) {
+   navClose.addEventListener('click', closeMenu);
 }
 
-/*=============== REMOVE MOBILE MENU ===============*/
-const navLink = document.querySelectorAll('.nav__link, .nav__contact')
-
-const linkAction = () =>{
-   const navMenu = document.getElementById('nav-menu')
-   // When we click on each nav__link, we remove the show-menu class
-   navMenu.classList.remove('show-menu')
-}
-navLink.forEach(n => n.addEventListener('click', linkAction))
-
-/*=============== HOME TEXT CIRCULAR ===============*/
-
+const navLinks = document.querySelectorAll('.nav__link, .nav__contact');
+navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
 /*=============== HOME TYPED JS ===============*/
+const typedTarget = document.getElementById('home-typed');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+if (typedTarget && typeof Typed !== 'undefined' && !prefersReducedMotion) {
+   typedTarget.textContent = '';
+   new Typed('#home-typed', {
+      strings: [
+         'Full-Stack',
+         'Web',
+         'Software'
+      ],
+      typeSpeed: 50,
+      backSpeed: 30,
+      backDelay: 1900,
+      loop: true,
+      smartBackspace: true
+   });
+}
 
-/*=============== CHANGE HEADER STYLES ===============*/
+/*=============== LENIS SMOOTH SCROLL ===============*/
+let lenis = null;
 
+if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+   lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4
+   });
 
-/*=============== SWIPER WORK ===============*/ 
+   const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+   };
+   requestAnimationFrame(raf);
+}
 
+/* Smooth anchor navigation across floating navbar & CTAs */
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+   anchor.addEventListener('click', (event) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
 
-/*=============== SERVICES ACCORDION ===============*/ 
+      event.preventDefault();
+      closeMenu();
 
+      if (lenis) {
+         lenis.scrollTo(targetEl, { offset: -72, duration: 1.15 });
+      } else {
+         targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+   });
+});
 
-/*=============== TESTIMONIALS OF DUPLICATE CARDS ===============*/ 
+/*=============== HEADER STYLE, PROGRESS, PARALLAX & SCROLL UP ===============*/
+const header = document.getElementById('header');
+const scrollUpBtn = document.getElementById('scroll-up');
+const scrollProgressEl = document.getElementById('scroll-progress');
+const heroVisualEl = document.querySelector('.home__portrait-stage');
+const sections = document.querySelectorAll('main section[id]');
 
+const handleScroll = () => {
+   const scrollY = window.scrollY;
+   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
-/*=============== CONTACT EMAIL JS ===============*/ 
+   if (scrollProgressEl && maxScroll > 0) {
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      scrollProgressEl.style.transform = `scaleX(${progress})`;
+   }
 
+   if (heroVisualEl && !prefersReducedMotion && scrollY < 900) {
+      heroVisualEl.style.setProperty('--hero-parallax', `${(scrollY * 0.06).toFixed(1)}px`);
+   }
 
-/*=============== SHOW SCROLL UP ===============*/ 
+   if (header) {
+      header.classList.toggle('bg-header', scrollY >= 32);
+   }
 
+   if (scrollUpBtn) {
+      scrollUpBtn.classList.toggle('show-scroll', scrollY >= 380);
+   }
 
-/*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
+   sections.forEach((section) => {
+      const sectionHeight = section.offsetHeight;
+      const sectionTop = section.offsetTop - 120;
+      const sectionId = section.getAttribute('id');
+      const matchingLink = document.querySelector(`.nav__menu a[href="#${sectionId}"]`);
 
+      if (!matchingLink || !matchingLink.classList.contains('nav__link')) return;
 
-/*=============== CUSTOM CURSOR ===============*/
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+         matchingLink.classList.add('active-link');
+      } else {
+         matchingLink.classList.remove('active-link');
+      }
+   });
+};
 
+if (lenis) {
+   lenis.on('scroll', handleScroll);
+} else {
+   window.addEventListener('scroll', handleScroll, { passive: true });
+}
+handleScroll();
 
-/*=============== SCROLLREVEAL ANIMATION ===============*/
+/*=============== PROJECT CATEGORY FILTERING ===============*/
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach((btn) => {
+   btn.addEventListener('click', () => {
+      const selectedFilter = btn.dataset.filter;
+
+      filterButtons.forEach((item) => {
+         item.classList.remove('is-active');
+         item.setAttribute('aria-selected', 'false');
+      });
+
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      projectCards.forEach((card) => {
+         const categories = (card.dataset.category || '').split(' ');
+         const shouldShow = selectedFilter === 'all' || categories.includes(selectedFilter);
+         card.hidden = !shouldShow;
+      });
+   });
+});
+
+/*=============== PROJECT DETAILS MODAL ===============*/
+const PROJECTS_DATA = {
+   '01': {
+      category: 'AI & Systems',
+      title: 'Multi-Agent AI-Based Smart Industrial Energy Management and Predictive Maintenance System',
+      description: 'A multi-agent AI architecture focused on coordinating smart industrial energy usage alongside predictive maintenance monitoring workflows.',
+      image: 'assets/img/project-1.svg',
+      tags: ['Python', 'Multi-Agent AI', 'Energy Management', 'Predictive Maintenance'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '02': {
+      category: 'AI · React · Firebase',
+      title: 'Leo AI — AI Chatbot',
+      description: 'An interactive AI chatbot built with a React frontend, Firebase Authentication for user sign-in, and the Groq API for fast language model inference.',
+      image: 'assets/img/project-2.svg',
+      tags: ['React', 'Firebase Authentication', 'Groq API', 'JavaScript'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '03': {
+      category: 'MERN Stack · Genetic Algorithm',
+      title: 'AI-Based Timetable Generator',
+      description: 'An automated timetable generation application powered by a Genetic Algorithm on the MERN stack (MongoDB, Express.js, React, Node.js) to build conflict-free schedules.',
+      image: 'assets/img/project-3.svg',
+      tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Genetic Algorithm'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '04': {
+      category: 'Python Automation',
+      title: 'Python Automated Certificate Generator',
+      description: 'A Python automation script designed to generate personalized event and workshop certificates in bulk from template layouts and participant records.',
+      image: 'assets/img/project-4.svg',
+      tags: ['Python', 'Automation', 'Batch Processing'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '05': {
+      category: 'Web Application',
+      title: 'Event Management System',
+      description: 'A structured web application built to manage event listings, scheduling details, and participant coordination in a clean interface.',
+      image: 'assets/img/project-5.svg',
+      tags: ['HTML', 'CSS', 'JavaScript'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '06': {
+      category: 'Python Utility',
+      title: 'Python To-Do Application',
+      description: 'A practical Python task-tracking application supporting creating, organizing, and managing everyday to-do items.',
+      image: 'assets/img/project-6.svg',
+      tags: ['Python', 'Task Management'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   },
+   '07': {
+      category: 'Experimental & Prototypes',
+      title: 'Way Together & Experimental Projects',
+      description: 'Way Together alongside experimental software and web prototypes built to explore new frameworks, IoT ideas, and full-stack patterns.',
+      image: 'assets/img/project-7.svg',
+      tags: ['Full-Stack Concepts', 'Prototyping', 'R&D'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      demoUrl: ''
+   }
+};
+
+const modal = document.getElementById('project-modal'),
+      modalImage = document.getElementById('modal-image'),
+      modalCategory = document.getElementById('modal-category'),
+      modalTitle = document.getElementById('modal-title'),
+      modalDesc = document.getElementById('modal-desc'),
+      modalTags = document.getElementById('modal-tags'),
+      modalGithub = document.getElementById('modal-github'),
+      modalDemoNote = document.getElementById('modal-demo-note');
+
+let lastFocusedTrigger = null;
+
+const openProjectModal = (projectId, triggerEl) => {
+   const project = PROJECTS_DATA[projectId];
+   if (!modal || !project) return;
+
+   lastFocusedTrigger = triggerEl || null;
+   modalImage.src = project.image;
+   modalImage.alt = `${project.title} preview`;
+   modalCategory.textContent = project.category;
+   modalTitle.textContent = project.title;
+   modalDesc.textContent = project.description;
+
+   modalTags.innerHTML = '';
+   project.tags.forEach((tag) => {
+      const li = document.createElement('li');
+      li.textContent = tag;
+      modalTags.appendChild(li);
+   });
+
+   modalGithub.href = project.githubUrl;
+
+   if (project.demoUrl) {
+      modalDemoNote.innerHTML = `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="button button--secondary"><span>Live Demo</span><i class="ri-external-link-line" aria-hidden="true"></i></a>`;
+   } else {
+      modalDemoNote.innerHTML = '<i class="ri-information-line" aria-hidden="true"></i><span>Live demo URL placeholder — add deployed link when hosted</span>';
+   }
+
+   modal.hidden = false;
+   document.body.classList.add('modal-open');
+   if (lenis) lenis.stop();
+
+   const closeBtn = modal.querySelector('.modal__close');
+   if (closeBtn) closeBtn.focus();
+};
+
+const closeProjectModal = () => {
+   if (!modal || modal.hidden) return;
+   modal.hidden = true;
+   document.body.classList.remove('modal-open');
+   if (lenis) lenis.start();
+   if (lastFocusedTrigger) {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+   }
+};
+
+document.querySelectorAll('.js-open-project').forEach((btn) => {
+   btn.addEventListener('click', () => {
+      openProjectModal(btn.dataset.project, btn);
+   });
+});
+
+document.querySelectorAll('[data-modal-close]').forEach((el) => {
+   el.addEventListener('click', closeProjectModal);
+});
+
+document.addEventListener('keydown', (event) => {
+   if (event.key === 'Escape') {
+      closeProjectModal();
+      closeMenu();
+   }
+});
+
+/*=============== CONTACT FORM & EMAILJS ===============*/
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-message');
+
+// Configure with your EmailJS credentials when deploying
+const EMAILJS_CONFIG = {
+   serviceId: 'YOUR_SERVICE_ID',
+   templateId: 'YOUR_TEMPLATE_ID',
+   publicKey: 'YOUR_PUBLIC_KEY'
+};
+
+const setStatus = (text, type) => {
+   if (!contactStatus) return;
+   contactStatus.textContent = text;
+   contactStatus.classList.remove('is-success', 'is-error');
+   if (type) contactStatus.classList.add(type);
+};
+
+if (contactForm) {
+   contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = contactForm.user_name.value.trim();
+      const email = contactForm.user_email.value.trim();
+      const subject = contactForm.user_subject.value.trim();
+      const message = contactForm.user_message.value.trim();
+
+      if (!name || !email || !subject || !message) {
+         setStatus('Please fill in all required fields before sending.', 'is-error');
+         return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+         setStatus('Please enter a valid email address.', 'is-error');
+         return;
+      }
+
+      const isEmailJsConfigured =
+         typeof emailjs !== 'undefined' &&
+         !EMAILJS_CONFIG.serviceId.startsWith('YOUR_') &&
+         !EMAILJS_CONFIG.templateId.startsWith('YOUR_') &&
+         !EMAILJS_CONFIG.publicKey.startsWith('YOUR_');
+
+      if (isEmailJsConfigured) {
+         setStatus('Sending message...', '');
+         emailjs
+            .sendForm(
+               EMAILJS_CONFIG.serviceId,
+               EMAILJS_CONFIG.templateId,
+               '#contact-form',
+               EMAILJS_CONFIG.publicKey
+            )
+            .then(() => {
+               setStatus('Message sent successfully. Thank you for reaching out!', 'is-success');
+               contactForm.reset();
+            })
+            .catch(() => {
+               setStatus('Could not send via EmailJS right now. Please try again later.', 'is-error');
+            });
+      } else {
+         // Open prefilled email client when EmailJS keys are not yet configured
+         const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+         const mailtoUrl = `mailto:sidharthsanthosh2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+         window.location.href = mailtoUrl;
+         setStatus(
+            'Opening your email app to send to sidharthsanthosh2004@gmail.com...',
+            'is-success'
+         );
+         contactForm.reset();
+      }
+   });
+}
+
+/*=============== FOOTER YEAR ===============*/
+const yearEl = document.getElementById('current-year');
+if (yearEl) {
+   yearEl.textContent = String(new Date().getFullYear());
+}
+
+/*=============== SMOOTH INTERSECTION REVEAL TRANSITIONS ===============*/
+const revealGroups = [
+   '.home__content',
+   '.home__visual',
+   '.quick-card',
+   '.section__header',
+   '.about__visual',
+   '.about__story',
+   '.project-card',
+   '.resume-card',
+   '.skill-box',
+   '.cert-card',
+   '.contact__highlight-item',
+   '.contact__cta-banner',
+   '.contact__form'
+];
+
+const revealElements = document.querySelectorAll(revealGroups.join(', '));
+revealElements.forEach((el) => {
+   el.classList.add('reveal');
+   const siblingGroup = el.parentElement;
+   if (siblingGroup) {
+      const siblings = Array.from(siblingGroup.children).filter((child) => child.matches(el.tagName));
+      const index = siblings.indexOf(el);
+      if (index > 0) {
+         el.style.setProperty('--reveal-delay', `${Math.min(index * 70, 320)}ms`);
+      }
+   }
+});
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+   const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+         entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+         });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+   );
+
+   revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+   revealElements.forEach((el) => el.classList.add('is-visible'));
+}

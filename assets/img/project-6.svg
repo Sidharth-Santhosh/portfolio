@@ -1,0 +1,19 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <rect x="92" y="34" width="456" height="312" rx="16" fill="#181818" stroke="#24312A"/>
+  <text x="124" y="74" font-family="Syne, sans-serif" font-size="15" font-weight="700" fill="#E8F5EE">Tasks · Python App</text>
+  <!-- Task rows -->
+  <rect x="124" y="96" width="392" height="52" rx="10" fill="#211B1B" stroke="#E1443D" stroke-opacity="0.4"/>
+  <circle cx="152" cy="122" r="10" fill="#E1443D"/>
+  <path d="M147 122L151 126L158 118" stroke="#0B0F0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="176" y="117" width="210" height="10" rx="5" fill="#E8F5EE"/>
+
+  <rect x="124" y="164" width="392" height="52" rx="10" fill="#151C18" stroke="#233029"/>
+  <circle cx="152" cy="190" r="10" stroke="#E1443D" stroke-width="2"/>
+  <rect x="176" y="185" width="248" height="10" rx="5" fill="#B5C4BC"/>
+
+  <rect x="124" y="232" width="392" height="52" rx="10" fill="#151C18" stroke="#233029"/>
+  <circle cx="152" cy="258" r="10" stroke="#53665C" stroke-width="2"/>
+  <rect x="176" y="253" width="186" height="10" rx="5" fill="#7D9186"/>
+</svg>

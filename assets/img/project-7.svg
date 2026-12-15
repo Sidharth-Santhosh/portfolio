@@ -1,0 +1,17 @@
+<svg width="640" height="380" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="380" rx="20" fill="#121212"/>
+  <rect x="1" y="1" width="638" height="378" rx="19" stroke="#292929"/>
+  <rect x="28" y="24" width="584" height="332" rx="14" fill="#181818" stroke="#2C2C2C"/>
+  <!-- Route & collaboration nodes -->
+  <path d="M112 246 C192 140, 292 268, 368 158 C416 90, 488 128, 528 190" stroke="#E1443D" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+  <circle cx="112" cy="246" r="14" fill="#221B1B" stroke="#E1443D" stroke-width="2"/>
+  <circle cx="240" cy="196" r="10" fill="#221B1B" stroke="#E1443D" stroke-width="1.5"/>
+  <circle cx="368" cy="158" r="14" fill="#221B1B" stroke="#E1443D" stroke-width="2"/>
+  <circle cx="528" cy="190" r="14" fill="#221B1B" stroke="#E1443D" stroke-width="2"/>
+
+  <rect x="64" y="274" width="210" height="50" rx="10" fill="#1B1B1B" stroke="#25332C"/>
+  <text x="169" y="303" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#E8F5EE">Way Together</text>
+
+  <rect x="348" y="274" width="228" height="50" rx="10" fill="#1B1B1B" stroke="#25332C"/>
+  <text x="462" y="303" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" fill="#8FA398">Prototypes &amp; R&amp;D Builds</text>
+</svg>
