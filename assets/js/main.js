@@ -42,15 +42,42 @@ if (typedTarget && typeof Typed !== 'undefined' && !prefersReducedMotion) {
    });
 }
 
-/*=============== MOUSE-REACTIVE SPOTLIGHT CARDS ===============*/
+/*=============== DELEGATED MOUSE SPOTLIGHT (ZERO PER-CARD LISTENERS) ===============*/
 if (!prefersReducedMotion) {
-   document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-         const rect = card.getBoundingClientRect();
-         card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
-         card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
-      });
+   let activeCard = null;
+   let activeRect = null;
+   let pointerRaf = 0;
+   let lastPointerX = 0;
+   let lastPointerY = 0;
+
+   document.addEventListener('pointerover', (event) => {
+      if (event.pointerType === 'touch') return;
+      const card = event.target.closest('.spotlight-card');
+      if (card && card !== activeCard) {
+         activeCard = card;
+         activeRect = card.getBoundingClientRect();
+      }
    });
+
+   document.addEventListener('pointerout', (event) => {
+      if (activeCard && event.relatedTarget && !activeCard.contains(event.relatedTarget)) {
+         activeCard = null;
+         activeRect = null;
+      }
+   });
+
+   document.addEventListener('pointermove', (event) => {
+      if (!activeCard || !activeRect || event.pointerType === 'touch') return;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      if (pointerRaf) return;
+      pointerRaf = requestAnimationFrame(() => {
+         pointerRaf = 0;
+         if (!activeCard || !activeRect) return;
+         activeCard.style.setProperty('--mouse-x', `${lastPointerX - activeRect.left}px`);
+         activeCard.style.setProperty('--mouse-y', `${lastPointerY - activeRect.top}px`);
+      });
+   }, { passive: true });
 }
 
 /*=============== HERO DEV CARD TABS ===============*/
@@ -127,7 +154,7 @@ const renderGitHubData = (user, repos) => {
 
    if (ghReposGrid) {
       if (Array.isArray(repos) && repos.length > 0) {
-         ghReposGrid.innerHTML = '';
+         const frag = document.createDocumentFragment();
          repos.slice(0, 6).forEach((repo) => {
             const card = document.createElement('a');
             card.href = repo.html_url;
@@ -158,8 +185,9 @@ const renderGitHubData = (user, repos) => {
             meta.append(lang, stars);
 
             card.append(top, desc, meta);
-            ghReposGrid.appendChild(card);
+            frag.appendChild(card);
          });
+         ghReposGrid.replaceChildren(frag);
       } else {
          ghReposGrid.innerHTML = '<p class="gh-feed__status mono">Live GitHub repositories will load here when online.</p>';
       }
@@ -197,24 +225,120 @@ const loadGitHubLive = async () => {
 
 loadGitHubLive();
 
-/*=============== LENIS SMOOTH SCROLL ===============*/
+/*=============== CACHED LAYOUT METRICS + GPU SCROLL + LENIS ===============*/
+const rootStyle = document.documentElement.style;
+const scrollUpBtn = document.getElementById('scroll-up');
+const scrollProgressEl = document.getElementById('scroll-progress');
+const sections = document.querySelectorAll('main section[id]');
+
+let maxScroll = 1;
+let viewportH = window.innerHeight || 800;
+let heroLimit = viewportH * 0.85;
+let sectionMetrics = [];
+let activeNavLink = document.querySelector('.nav__link.active-link');
+let lastHeroScroll = -1;
+let lastScrollUpShown = false;
+
+const measureLayout = () => {
+   viewportH = window.innerHeight || 800;
+   heroLimit = Math.max(viewportH * 0.85, 1);
+   maxScroll = Math.max(document.documentElement.scrollHeight - viewportH, 1);
+
+   sectionMetrics = Array.from(sections).map((section) => {
+      const id = section.getAttribute('id');
+      const link = document.querySelector(`.nav__menu a[href="#${id}"]`);
+      return {
+         top: section.offsetTop - 120,
+         bottom: section.offsetTop - 120 + section.offsetHeight,
+         link: link && link.classList.contains('nav__link') ? link : null
+      };
+   });
+};
+
+measureLayout();
+
+const updateScrollEffects = (scrollY) => {
+   if (scrollProgressEl) {
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      scrollProgressEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+   }
+
+   if (!prefersReducedMotion) {
+      // GPU-composited modulo tile offsets for infinite moving red nets
+      const gridY = -((scrollY * 0.28) % 54);
+      const meshY = -((scrollY * 0.48) % 62.2254);
+      rootStyle.setProperty('--grid-y', `${gridY.toFixed(2)}px`);
+      rootStyle.setProperty('--mesh-y', `${meshY.toFixed(2)}px`);
+
+      const heroTransition = Math.min(1, Math.max(0, scrollY / heroLimit));
+      if (heroTransition !== lastHeroScroll) {
+         lastHeroScroll = heroTransition;
+         rootStyle.setProperty('--hero-scroll', heroTransition.toFixed(4));
+      }
+   }
+
+   const showUp = scrollY >= 380;
+   if (scrollUpBtn && showUp !== lastScrollUpShown) {
+      lastScrollUpShown = showUp;
+      scrollUpBtn.classList.toggle('show-scroll', showUp);
+   }
+
+   for (let i = 0; i < sectionMetrics.length; i++) {
+      const item = sectionMetrics[i];
+      if (item.link && scrollY >= item.top && scrollY < item.bottom) {
+         if (activeNavLink !== item.link) {
+            if (activeNavLink) activeNavLink.classList.remove('active-link');
+            item.link.classList.add('active-link');
+            activeNavLink = item.link;
+         }
+         break;
+      }
+   }
+};
+
 let lenis = null;
 
 if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
    lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.4
+      syncTouch: false
    });
 
+   lenis.on('scroll', ({ scroll }) => updateScrollEffects(scroll));
+
    const raf = (time) => {
-      lenis.raf(time);
+      if (!document.hidden) lenis.raf(time);
       requestAnimationFrame(raf);
    };
    requestAnimationFrame(raf);
+} else {
+   let scrollRaf = 0;
+   window.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+         scrollRaf = 0;
+         updateScrollEffects(window.scrollY);
+      });
+   }, { passive: true });
 }
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+   clearTimeout(resizeTimer);
+   resizeTimer = setTimeout(() => {
+      measureLayout();
+      updateScrollEffects(window.scrollY);
+   }, 150);
+}, { passive: true });
+
+window.addEventListener('load', () => {
+   measureLayout();
+   updateScrollEffects(window.scrollY);
+});
+
+updateScrollEffects(window.scrollY);
 
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
    anchor.addEventListener('click', (event) => {
@@ -227,59 +351,12 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       closeMenu();
 
       if (lenis) {
-         lenis.scrollTo(targetEl, { offset: -68, duration: 1.1 });
+         lenis.scrollTo(targetEl, { offset: -68, duration: 0.95 });
       } else {
          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
       }
    });
 });
-
-/*=============== HEADER STYLE, PROGRESS & SCROLL UP ===============*/
-const header = document.getElementById('header');
-const scrollUpBtn = document.getElementById('scroll-up');
-const scrollProgressEl = document.getElementById('scroll-progress');
-const sections = document.querySelectorAll('main section[id]');
-
-const handleScroll = () => {
-   const scrollY = window.scrollY;
-   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-
-   if (scrollProgressEl && maxScroll > 0) {
-      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
-      scrollProgressEl.style.transform = `scaleX(${progress})`;
-   }
-
-   if (!prefersReducedMotion) {
-      const heroTransition = Math.min(1, Math.max(0, scrollY / (window.innerHeight * 0.85)));
-      document.documentElement.style.setProperty('--hero-scroll', heroTransition.toFixed(4));
-      document.documentElement.style.setProperty('--scroll-px', scrollY.toFixed(1));
-   }
-
-   if (header) header.classList.toggle('bg-header', scrollY >= 32);
-   if (scrollUpBtn) scrollUpBtn.classList.toggle('show-scroll', scrollY >= 380);
-
-   sections.forEach((section) => {
-      const sectionHeight = section.offsetHeight;
-      const sectionTop = section.offsetTop - 120;
-      const sectionId = section.getAttribute('id');
-      const matchingLink = document.querySelector(`.nav__menu a[href="#${sectionId}"]`);
-
-      if (!matchingLink || !matchingLink.classList.contains('nav__link')) return;
-
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-         matchingLink.classList.add('active-link');
-      } else {
-         matchingLink.classList.remove('active-link');
-      }
-   });
-};
-
-if (lenis) {
-   lenis.on('scroll', handleScroll);
-} else {
-   window.addEventListener('scroll', handleScroll, { passive: true });
-}
-handleScroll();
 
 /*=============== PROJECT CATEGORY FILTERING ===============*/
 const filterButtons = document.querySelectorAll('.filter-btn');
@@ -301,6 +378,11 @@ filterButtons.forEach((btn) => {
          const categories = (card.dataset.category || '').split(' ');
          const shouldShow = selectedFilter === 'all' || categories.includes(selectedFilter);
          card.hidden = !shouldShow;
+      });
+
+      requestAnimationFrame(() => {
+         measureLayout();
+         updateScrollEffects(window.scrollY);
       });
    });
 });
@@ -394,12 +476,13 @@ const openProjectModal = (projectId, triggerEl) => {
    modalTitle.textContent = project.title;
    modalDesc.textContent = project.description;
 
-   modalTags.innerHTML = '';
+   const frag = document.createDocumentFragment();
    project.tags.forEach((tag) => {
       const li = document.createElement('li');
       li.textContent = tag;
-      modalTags.appendChild(li);
+      frag.appendChild(li);
    });
+   modalTags.replaceChildren(frag);
 
    modalGithub.href = project.githubUrl;
 
