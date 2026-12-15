@@ -22,26 +22,6 @@ document.querySelectorAll('.nav__link, .nav__contact').forEach((link) => {
    link.addEventListener('click', closeMenu);
 });
 
-/*=============== LIVE IST CLOCK ===============*/
-const istClockEl = document.getElementById('live-ist-clock');
-const updateIstClock = () => {
-   if (!istClockEl) return;
-   try {
-      const timeStr = new Intl.DateTimeFormat('en-IN', {
-         timeZone: 'Asia/Kolkata',
-         hour: '2-digit',
-         minute: '2-digit',
-         second: '2-digit',
-         hour12: false
-      }).format(new Date());
-      istClockEl.textContent = `IST ${timeStr}`;
-   } catch {
-      istClockEl.textContent = 'IST Live';
-   }
-};
-updateIstClock();
-setInterval(updateIstClock, 1000);
-
 /*=============== HOME TYPED JS ===============*/
 const typedTarget = document.getElementById('home-typed');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -556,14 +536,14 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 const revealGroups = [
    '.home__content',
    '.home__photo-col',
-   '.home__visual',
+   '.home__dev-col',
    '.quick-card',
    '.section__header',
    '.about__story',
    '.about__edu-card',
    '.project-card',
    '.gh-feed',
-   '.resume-card',
+   '.journey-panel',
    '.skill-box',
    '.cert-card',
    '.contact__highlight-item',

@@ -13,7 +13,7 @@
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=9">
+   <link rel="stylesheet" href="assets/css/styles.css?v=17">
 
    <title>Sidharth Santhosh — Developer Portfolio</title>
 </head>
@@ -25,12 +25,12 @@
    <div class="bg-grid" aria-hidden="true"></div>
    <div class="bg-net-mesh" aria-hidden="true"></div>
 
-   <!--==================== HEADER & NAV ====================-->
+   <!--==================== HEADER & 3-PART GLASS NAV ====================-->
    <header class="header" id="header">
       <nav class="nav container" aria-label="Primary navigation">
          <a href="#home" class="nav__logo">
             <span class="nav__logo-badge" aria-hidden="true">S</span>
-            <span>Sidharth<span class="nav__logo-dot">.</span></span>
+            <span>Sidharth</span>
          </a>
 
          <div class="nav__menu" id="nav-menu">
@@ -67,56 +67,48 @@
 
    <!--==================== MAIN ====================-->
    <main class="main">
-      <!--==================== HERO SECTION ====================-->
+      <!--==================== HERO SECTION (FULL VIEWPORT 2-COL SPLIT) ====================-->
       <section class="home section" id="home">
          <div class="home__glow" aria-hidden="true"></div>
 
          <div class="home__stage">
             <div class="home__container container grid">
-            <div class="home__content">
-               <div class="home__status">
-                  <span class="pulse-dot" aria-hidden="true"></span>
-                  <span>Kerala, India</span>
-                  <span class="home__status-sep" aria-hidden="true">·</span>
-                  <span id="live-ist-clock" class="mono">IST --:--</span>
-               </div>
+               <!-- Left Column: Intro, CTAs -->
+               <div class="home__content">
+                  <p class="home__greeting">Hello, I'm</p>
+                  <h1 class="home__title">
+                     Sidharth Santhosh
+                  </h1>
 
-               <h1 class="home__title">
-                  Sidharth Santhosh
-               </h1>
+                  <p class="home__role">
+                     Aspiring <span id="home-typed" class="home__typed">Full-Stack Developer</span>
+                  </p>
 
-               <p class="home__role">
-                  Aspiring <span id="home-typed" class="home__typed">Full-Stack Developer</span>
-               </p>
+                  <p class="home__description">
+                     Computer Science Engineering student at Adi Shankara Institute of Engineering and Technology, Kalady. Interested in software development, full-stack web engineering, AI, IoT, and creative design.
+                  </p>
 
-               <p class="home__description">
-                  Computer Science Engineering student at Adi Shankara Institute of Engineering and Technology, Kalady. Interested in software development, full-stack web engineering, AI, IoT, and creative design.
-               </p>
-
-               <div class="home__actions">
-                  <a href="#projects" class="button button--primary">
-                     <span>Explore Projects</span>
-                     <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
-                  </a>
-
-                  <a href="#contact" class="button button--outline">
-                     <span>Get in Touch</span>
-                  </a>
-               </div>
-
-                  <div class="home__links">
-                     <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="home__social-pill">
-                        <i class="ri-github-fill" aria-hidden="true"></i>
-                        <span>github.com/Sidharth-Santhosh</span>
+                  <div class="home__actions">
+                     <a href="#projects" class="button button--primary">
+                        <span>Explore Projects</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                      </a>
-                     <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer" class="home__social-pill">
-                        <i class="ri-linkedin-box-fill" aria-hidden="true"></i>
-                        <span>LinkedIn</span>
+
+                     <a href="#contact" class="button button--outline">
+                        <span>Get in Touch</span>
+                     </a>
+
+                     <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="home__icon-btn" aria-label="GitHub profile">
+                        <i class="ri-github-fill" aria-hidden="true"></i>
+                     </a>
+
+                     <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer" class="home__icon-btn" aria-label="LinkedIn profile">
+                        <i class="ri-linkedin-fill" aria-hidden="true"></i>
                      </a>
                   </div>
                </div>
 
-               <!-- Center: Pop-Out Rounded Hexagon Studio Portrait -->
+               <!-- Center Column: Pop-Out Rounded Crimson Hexagon Portrait -->
                <div class="home__photo-col">
                   <div class="hero-hex">
                      <div class="hero-hex__glow" aria-hidden="true"></div>
@@ -132,15 +124,13 @@
                            </clipPath>
                         </defs>
 
-                        <!-- Rounded crimson hexagon backdrop -->
                         <path
                            d="M167 65 Q180 58 193 65 L323 135 Q336 142 336 156 V300 Q336 314 323 321 L193 391 Q180 398 167 391 L37 321 Q24 314 24 300 V156 Q24 142 37 135 Z"
                            fill="url(#heroHexGrad)"
-                           stroke="rgba(255, 255, 255, 0.22)"
+                           stroke="rgba(255, 255, 255, 0.24)"
                            stroke-width="1.5"
                         />
 
-                        <!-- Pop-out portrait clipped cleanly to side & bottom V edges -->
                         <g clip-path="url(#heroHexPopClip)">
                            <image
                               href="assets/img/sidharth-cutout.png"
@@ -155,107 +145,100 @@
                   </div>
                </div>
 
-               <!-- Right: Live Reactive Developer Card -->
-            <div class="home__visual">
-               <div class="dev-card spotlight-card" id="hero-dev-card">
-                  <div class="dev-card__header">
-                     <div class="dev-card__identity">
-                        <div class="dev-card__avatar" id="hero-avatar-wrap">
-                           <img alt="Sidharth Santhosh" id="hero-github-avatar" hidden>
-                           <span id="hero-avatar-fallback">SS</span>
+               <!-- Right Column: Live Reactive Developer Card -->
+               <div class="home__dev-col">
+                  <div class="dev-card spotlight-card" id="hero-dev-card">
+                     <div class="dev-card__top">
+                        <div class="dev-card__identity">
+                           <div class="dev-card__avatar" id="hero-avatar-wrap">
+                              <img alt="Sidharth Santhosh" id="hero-github-avatar" hidden>
+                              <span id="hero-avatar-fallback">SS</span>
+                           </div>
+                           <div>
+                              <span class="dev-card__handle mono">@Sidharth-Santhosh</span>
+                           </div>
                         </div>
-                        <div>
-                           <h2 class="dev-card__name">Sidharth Santhosh</h2>
-                           <p class="dev-card__handle mono">@Sidharth-Santhosh</p>
-                        </div>
+                        <span class="dev-card__live-tag mono">
+                           <span class="pulse-dot" aria-hidden="true"></span>
+                           LIVE
+                        </span>
                      </div>
-                     <span class="dev-card__live-tag mono">
-                        <span class="pulse-dot" aria-hidden="true"></span>
-                        LIVE
-                     </span>
-                  </div>
 
-                  <!-- Interactive File Tabs -->
-                  <div class="dev-card__tabs" role="tablist" aria-label="Developer profile views">
-                     <button type="button" class="dev-tab is-active" data-tab="profile" role="tab" aria-selected="true">profile.ts</button>
-                     <button type="button" class="dev-tab" data-tab="stack" role="tab" aria-selected="false">stack.json</button>
-                     <button type="button" class="dev-tab" data-tab="github" role="tab" aria-selected="false">github.live</button>
-                  </div>
+                     <div class="dev-card__tabs" role="tablist" aria-label="Developer profile views">
+                        <button type="button" class="dev-tab is-active" data-tab="profile" role="tab" aria-selected="true">profile.ts</button>
+                        <button type="button" class="dev-tab" data-tab="stack" role="tab" aria-selected="false">stack.json</button>
+                        <button type="button" class="dev-tab" data-tab="github" role="tab" aria-selected="false">github.live</button>
+                     </div>
 
-                  <div class="dev-card__body">
-                     <!-- Tab 1: profile.ts -->
-                     <div class="dev-panel is-active" data-panel="profile">
+                     <div class="dev-card__body">
+                        <div class="dev-panel is-active" data-panel="profile">
 <pre class="dev-code mono"><code><span class="tok-kw">const</span> <span class="tok-id">developer</span> = {
   <span class="tok-key">name</span>: <span class="tok-str">"Sidharth Santhosh"</span>,
-  <span class="tok-key">degree</span>: <span class="tok-str">"B.Tech CSE '27"</span>,
   <span class="tok-key">college</span>: <span class="tok-str">"ASIET, Kalady"</span>,
   <span class="tok-key">focus</span>: [<span class="tok-str">"Full-Stack"</span>, <span class="tok-str">"AI"</span>, <span class="tok-str">"IoT"</span>],
   <span class="tok-key">leadership</span>: <span class="tok-str">"Media Lead · ASIET ACM"</span>
 };</code></pre>
-                     </div>
+                        </div>
 
-                     <!-- Tab 2: stack.json -->
-                     <div class="dev-panel" data-panel="stack" hidden>
+                        <div class="dev-panel" data-panel="stack" hidden>
 <pre class="dev-code mono"><code>{
   <span class="tok-key">"languages"</span>: [<span class="tok-str">"Python"</span>, <span class="tok-str">"C"</span>, <span class="tok-str">"Java"</span>, <span class="tok-str">"JS"</span>],
   <span class="tok-key">"frontend"</span>: [<span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"React"</span>],
   <span class="tok-key">"backend"</span>: [<span class="tok-str">"Node.js"</span>, <span class="tok-str">"Express.js"</span>],
-  <span class="tok-key">"databases"</span>: [<span class="tok-str">"MongoDB"</span>, <span class="tok-str">"Firebase"</span>, <span class="tok-str">"Supabase"</span>],
-  <span class="tok-key">"design"</span>: [<span class="tok-str">"Figma"</span>, <span class="tok-str">"Canva"</span>]
+  <span class="tok-key">"data"</span>: [<span class="tok-str">"MongoDB"</span>, <span class="tok-str">"Firebase"</span>, <span class="tok-str">"Supabase"</span>]
 }</code></pre>
-                     </div>
+                        </div>
 
-                     <!-- Tab 3: github.live (Populated via live GitHub API) -->
-                     <div class="dev-panel" data-panel="github" hidden>
-                        <div class="gh-live-stats" id="gh-live-summary">
-                           <p class="gh-live-loading mono">Connecting to GitHub API...</p>
+                        <div class="dev-panel" data-panel="github" hidden>
+                           <div class="gh-live-stats" id="gh-live-summary">
+                              <p class="gh-live-loading mono">Connecting to GitHub API...</p>
+                           </div>
                         </div>
                      </div>
-                  </div>
 
-                  <div class="dev-card__footer">
-                     <a href="#projects" class="dev-card__foot-link">
-                        <span>7 Featured Builds</span>
-                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                     </a>
-                     <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="dev-card__foot-link">
-                        <span>GitHub Profile</span>
-                        <i class="ri-external-link-line" aria-hidden="true"></i>
-                     </a>
+                     <div class="dev-card__footer">
+                        <a href="#projects" class="dev-card__foot-link">
+                           <span>7 Featured Builds</span>
+                           <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="dev-card__foot-link">
+                           <span>GitHub Profile</span>
+                           <i class="ri-external-link-line" aria-hidden="true"></i>
+                        </a>
+                     </div>
                   </div>
                </div>
             </div>
-         </div>
 
-         <!-- Interactive Quick Navigation Strip -->
-         <div class="container">
-            <div class="quick-strip">
-               <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="quick-card spotlight-card">
-                  <span class="quick-card__icon" aria-hidden="true"><i class="ri-github-fill"></i></span>
-                  <span class="quick-card__text">
-                     <strong>GitHub</strong>
-                     <span id="quick-gh-meta">Repositories &amp; Code</span>
-                  </span>
-                  <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
-               </a>
+            <!-- Interactive Quick Navigation Strip -->
+            <div class="container">
+               <div class="quick-strip">
+                  <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer" class="quick-card spotlight-card">
+                     <span class="quick-card__icon" aria-hidden="true"><i class="ri-github-fill"></i></span>
+                     <span class="quick-card__text">
+                        <strong>GitHub</strong>
+                        <span id="quick-gh-meta">Repositories &amp; Code</span>
+                     </span>
+                     <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
+                  </a>
 
-               <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer" class="quick-card spotlight-card">
-                  <span class="quick-card__icon" aria-hidden="true"><i class="ri-linkedin-fill"></i></span>
-                  <span class="quick-card__text">
-                     <strong>LinkedIn</strong>
-                     <span>Connect Professionally</span>
-                  </span>
-                  <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
-               </a>
+                  <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer" class="quick-card spotlight-card">
+                     <span class="quick-card__icon" aria-hidden="true"><i class="ri-linkedin-fill"></i></span>
+                     <span class="quick-card__text">
+                        <strong>LinkedIn</strong>
+                        <span>Connect Professionally</span>
+                     </span>
+                     <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
+                  </a>
 
-               <a href="#projects" class="quick-card spotlight-card">
-                  <span class="quick-card__icon" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
-                  <span class="quick-card__text">
-                     <strong>Projects</strong>
-                     <span>7 Featured Builds</span>
-                  </span>
-                  <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
-               </a>
+                  <a href="#projects" class="quick-card spotlight-card">
+                     <span class="quick-card__icon" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
+                     <span class="quick-card__text">
+                        <strong>Projects</strong>
+                        <span>7 Featured Builds</span>
+                     </span>
+                     <i class="ri-arrow-right-up-line quick-card__arrow" aria-hidden="true"></i>
+                  </a>
 
                   <a href="#leadership" class="quick-card spotlight-card">
                      <span class="quick-card__icon" aria-hidden="true"><i class="ri-palette-line"></i></span>
@@ -281,22 +264,20 @@
       <section class="about section" id="about">
          <div class="container">
             <div class="section__header">
-               <span class="section__eyebrow mono">01 / About</span>
-               <h2 class="section__title">About <span>Me</span></h2>
+               <span class="section__eyebrow mono">01 / About Me</span>
+               <h2 class="section__title">Engineering &amp; <span>Background</span></h2>
             </div>
 
             <div class="about__grid grid">
                <div class="about__story spotlight-card">
-                  <h3 class="about__headline">
-                     Turning ideas into practical, working digital products.
-                  </h3>
                   <p class="about__text">
                      I am a Computer Science Engineering student interested in software development, full-stack web development, artificial intelligence, IoT, and creative design. I enjoy learning new technologies, building practical applications, solving problems, and transforming ideas into working digital products.
                   </p>
                   <p class="about__text">
-                     Alongside my engineering degree and internships, I serve as the Media Team Lead for the ASIET ACM Student Chapter — combining software engineering discipline with creative visual communication.
+                     Alongside my engineering coursework and industry internships, I serve as the Media Team Lead for the ASIET ACM Student Chapter — bridging software development with clear creative design.
                   </p>
 
+                  <span class="about__interest-label mono">CORE INTERESTS</span>
                   <ul class="about__interests" aria-label="Core areas of interest">
                      <li>Software Development</li>
                      <li>Full-Stack Web</li>
@@ -308,18 +289,14 @@
 
                <div class="about__edu-card spotlight-card">
                   <div class="edu-card__header">
-                     <span class="edu-card__icon" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
                      <div>
-                        <h3>Education</h3>
-                        <p>Academic Background</p>
+                        <span class="edu-card__label mono">EDUCATION</span>
+                        <h3>B.Tech in Computer Science &amp; Engineering</h3>
                      </div>
+                     <span class="edu-card__icon" aria-hidden="true"><i class="ri-graduation-cap-line"></i></span>
                   </div>
 
                   <dl class="edu-list">
-                     <div class="edu-list__row">
-                        <dt>Degree</dt>
-                        <dd>B.Tech in Computer Science &amp; Engineering</dd>
-                     </div>
                      <div class="edu-list__row">
                         <dt>College</dt>
                         <dd>Adi Shankara Institute of Engineering and Technology, Kalady</dd>
@@ -329,11 +306,11 @@
                         <dd>APJ Abdul Kalam Technological University</dd>
                      </div>
                      <div class="edu-list__split">
-                        <div class="edu-list__row">
-                           <dt>Graduation</dt>
+                        <div class="edu-list__box">
+                           <dt>Expected Graduation</dt>
                            <dd>2027</dd>
                         </div>
-                        <div class="edu-list__row">
+                        <div class="edu-list__box">
                            <dt>CGPA</dt>
                            <dd class="edu-cgpa">7.61</dd>
                         </div>
@@ -347,26 +324,25 @@
       <!--==================== PROJECTS SECTION ====================-->
       <section class="projects section" id="projects">
          <div class="container">
-            <div class="section__header">
-               <span class="section__eyebrow mono">02 / Projects</span>
-               <h2 class="section__title">Featured <span>Builds</span></h2>
-               <p class="section__subtitle">
-                  Filter by domain or open any card for full stack details and repository links.
-               </p>
-            </div>
+            <div class="projects__header-row">
+               <div class="section__header">
+                  <span class="section__eyebrow mono">02 / Featured Work</span>
+                  <h2 class="section__title">Selected <span>Engineering Builds</span></h2>
+               </div>
 
-            <div class="projects__filters" role="tablist" aria-label="Filter projects by category">
-               <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
-               <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Systems</button>
-               <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
-               <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; Tools</button>
+               <div class="projects__filters" role="tablist" aria-label="Filter projects by category">
+                  <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+                  <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Systems</button>
+                  <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+                  <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; Tools</button>
+               </div>
             </div>
 
             <div class="projects__grid" id="projects-grid">
                <!-- Project 01 -->
                <article class="project-card spotlight-card" data-category="ai" data-project-id="01">
                   <div class="project-card__media">
-                     <img src="assets/img/project-1.svg" alt="Multi-Agent AI-Based Smart Industrial Energy Management and Predictive Maintenance System architecture diagram" loading="lazy">
+                     <img src="assets/img/project-1.svg" alt="Multi-Agent AI-Based Smart Industrial Energy Management and Predictive Maintenance System diagram" loading="lazy">
                      <span class="project-card__num mono">01</span>
                   </div>
                   <div class="project-card__body">
@@ -580,15 +556,17 @@
             </div>
 
             <!-- Live GitHub Repositories Feed -->
-            <div class="gh-feed" id="gh-feed">
+            <div class="gh-feed spotlight-card" id="gh-feed">
                <div class="gh-feed__header">
                   <div class="gh-feed__title">
-                     <span class="pulse-dot" aria-hidden="true"></span>
-                     <h3>Live GitHub Activity</h3>
-                     <span class="mono gh-feed__tag">@Sidharth-Santhosh</span>
+                     <span class="gh-feed__badge-icon" aria-hidden="true"><i class="ri-github-fill"></i></span>
+                     <div>
+                        <h3>Live GitHub Activity</h3>
+                        <p class="gh-feed__sub">Most recently updated public repositories</p>
+                     </div>
                   </div>
                   <a href="https://github.com/Sidharth-Santhosh?tab=repositories" target="_blank" rel="noopener noreferrer" class="gh-feed__all">
-                     <span>View all on GitHub</span>
+                     <span>View all</span>
                      <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                   </a>
                </div>
@@ -603,67 +581,59 @@
       <section class="experience section" id="experience">
          <div class="container">
             <div class="section__header">
-               <span class="section__eyebrow mono">03 / Experience</span>
+               <span class="section__eyebrow mono">03 / Journey</span>
                <h2 class="section__title">Internships &amp; <span>Leadership</span></h2>
             </div>
 
-            <div class="resume-columns grid">
-               <div class="resume-col">
-                  <h3 class="resume-col__heading">
-                     <i class="ri-briefcase-4-line" aria-hidden="true"></i>
-                     <span>Internships</span>
-                  </h3>
+            <div class="journey-grid grid">
+               <!-- Left Container Card: Internships -->
+               <div class="journey-panel spotlight-card">
+                  <div class="journey-panel__header">
+                     <span class="journey-panel__icon" aria-hidden="true"><i class="ri-briefcase-4-line"></i></span>
+                     <h3>Internships</h3>
+                  </div>
 
-                  <div class="resume-list">
-                     <article class="resume-card spotlight-card">
-                        <div class="resume-card__left">
-                           <span class="resume-card__icon" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
-                           <div>
-                              <h4 class="resume-card__title">Facein</h4>
-                              <p class="resume-card__role">Web Development Internship</p>
-                              <p class="resume-card__meta">Completed a Web Development Internship at Facein.</p>
-                           </div>
+                  <div class="journey-panel__list">
+                     <article class="resume-card">
+                        <span class="resume-card__icon" aria-hidden="true"><i class="ri-code-s-slash-line"></i></span>
+                        <div class="resume-card__content">
+                           <h4 class="resume-card__title">Facein</h4>
+                           <p class="resume-card__role">Web Development Internship</p>
                         </div>
-                        <span class="resume-card__tag mono">Internship</span>
                      </article>
 
-                     <article class="resume-card spotlight-card">
-                        <div class="resume-card__left">
-                           <span class="resume-card__icon" aria-hidden="true"><i class="ri-stack-line"></i></span>
-                           <div>
-                              <h4 class="resume-card__title">Luminar</h4>
-                              <p class="resume-card__role">MERN Stack Internship</p>
-                              <p class="resume-card__meta">Completed a MERN Stack Internship at Luminar.</p>
-                           </div>
+                     <article class="resume-card">
+                        <span class="resume-card__icon" aria-hidden="true"><i class="ri-stack-line"></i></span>
+                        <div class="resume-card__content">
+                           <h4 class="resume-card__title">Luminar</h4>
+                           <p class="resume-card__role">MERN Stack Internship</p>
                         </div>
-                        <span class="resume-card__tag mono">Internship</span>
                      </article>
                   </div>
                </div>
 
-               <div class="resume-col" id="leadership">
-                  <h3 class="resume-col__heading">
-                     <i class="ri-team-line" aria-hidden="true"></i>
-                     <span>Leadership &amp; Extracurricular</span>
-                  </h3>
+               <!-- Right Container Card: Leadership & Extracurricular -->
+               <div class="journey-panel spotlight-card" id="leadership">
+                  <div class="journey-panel__header">
+                     <span class="journey-panel__icon" aria-hidden="true"><i class="ri-team-line"></i></span>
+                     <h3>Leadership &amp; Extracurricular</h3>
+                  </div>
 
-                  <div class="resume-list">
-                     <article class="resume-card spotlight-card">
-                        <div class="resume-card__left">
-                           <span class="resume-card__icon resume-card__icon--accent" aria-hidden="true"><i class="ri-palette-line"></i></span>
-                           <div>
-                              <h4 class="resume-card__title">ASIET ACM Student Chapter</h4>
-                              <p class="resume-card__role">Media Team Lead</p>
-                              <p class="resume-card__meta">
-                                 Responsible for designing event posters, certificates, promotional materials, and creative media.
-                              </p>
-                              <ul class="resume-card__chips">
-                                 <li>Event Posters</li>
-                                 <li>Certificates</li>
-                                 <li>Promotional Materials</li>
-                                 <li>Creative Media</li>
-                              </ul>
-                           </div>
+                  <div class="journey-panel__list">
+                     <article class="resume-card resume-card--lead">
+                        <span class="resume-card__icon resume-card__icon--accent" aria-hidden="true"><i class="ri-palette-line"></i></span>
+                        <div class="resume-card__content">
+                           <h4 class="resume-card__title">Media Team Lead</h4>
+                           <p class="resume-card__role">ASIET ACM Student Chapter</p>
+                           <p class="resume-card__meta">
+                              Responsible for designing event posters, certificates, promotional materials, and creative media.
+                           </p>
+                           <ul class="resume-card__chips">
+                              <li>Event Posters</li>
+                              <li>Certificates</li>
+                              <li>Promotional Materials</li>
+                              <li>Creative Media</li>
+                           </ul>
                         </div>
                      </article>
                   </div>
@@ -676,24 +646,15 @@
       <section class="skills section" id="skills">
          <div class="container">
             <div class="section__header">
-               <span class="section__eyebrow mono">04 / Skills</span>
-               <h2 class="section__title">Technical <span>Toolkit</span></h2>
-               <p class="section__subtitle">
-                  Core languages, frameworks, databases, and design platforms across software and web builds.
-               </p>
+               <span class="section__eyebrow mono">04 / Capabilities</span>
+               <h2 class="section__title">Technical <span>Stack &amp; Tools</span></h2>
             </div>
 
             <div class="skills-grid">
                <article class="skill-box spotlight-card">
                   <div class="skill-box__top">
-                     <div class="skill-box__title-row">
-                        <span class="skill-box__icon" aria-hidden="true"><i class="ri-terminal-box-line"></i></span>
-                        <div>
-                           <h3 class="skill-box__title">Languages</h3>
-                           <p class="skill-box__sub">Programming &amp; scripting</p>
-                        </div>
-                     </div>
-                     <i class="ri-arrow-right-up-line skill-box__arrow" aria-hidden="true"></i>
+                     <h3 class="skill-box__title">Languages</h3>
+                     <i class="ri-terminal-box-line skill-box__corner-icon" aria-hidden="true"></i>
                   </div>
                   <div class="skills__items">
                      <div class="skill-chip"><img src="assets/img/skill-python.svg" alt="" width="20" height="20"><span>Python</span></div>
@@ -705,14 +666,8 @@
 
                <article class="skill-box spotlight-card">
                   <div class="skill-box__top">
-                     <div class="skill-box__title-row">
-                        <span class="skill-box__icon" aria-hidden="true"><i class="ri-layout-4-line"></i></span>
-                        <div>
-                           <h3 class="skill-box__title">Frontend</h3>
-                           <p class="skill-box__sub">Responsive layouts &amp; interfaces</p>
-                        </div>
-                     </div>
-                     <i class="ri-arrow-right-up-line skill-box__arrow" aria-hidden="true"></i>
+                     <h3 class="skill-box__title">Frontend</h3>
+                     <i class="ri-layout-4-line skill-box__corner-icon" aria-hidden="true"></i>
                   </div>
                   <div class="skills__items">
                      <div class="skill-chip"><img src="assets/img/skills-frontend-1.svg" alt="" width="20" height="20"><span>HTML</span></div>
@@ -723,14 +678,8 @@
 
                <article class="skill-box spotlight-card">
                   <div class="skill-box__top">
-                     <div class="skill-box__title-row">
-                        <span class="skill-box__icon" aria-hidden="true"><i class="ri-database-2-line"></i></span>
-                        <div>
-                           <h3 class="skill-box__title">Backend &amp; Databases</h3>
-                           <p class="skill-box__sub">APIs, auth &amp; data storage</p>
-                        </div>
-                     </div>
-                     <i class="ri-arrow-right-up-line skill-box__arrow" aria-hidden="true"></i>
+                     <h3 class="skill-box__title">Backend &amp; Databases</h3>
+                     <i class="ri-database-2-line skill-box__corner-icon" aria-hidden="true"></i>
                   </div>
                   <div class="skills__items">
                      <div class="skill-chip"><img src="assets/img/skills-backend-3.svg" alt="" width="20" height="20"><span>Node.js</span></div>
@@ -743,14 +692,8 @@
 
                <article class="skill-box spotlight-card">
                   <div class="skill-box__top">
-                     <div class="skill-box__title-row">
-                        <span class="skill-box__icon" aria-hidden="true"><i class="ri-tools-line"></i></span>
-                        <div>
-                           <h3 class="skill-box__title">Tools &amp; Design</h3>
-                           <p class="skill-box__sub">Version control &amp; visual media</p>
-                        </div>
-                     </div>
-                     <i class="ri-arrow-right-up-line skill-box__arrow" aria-hidden="true"></i>
+                     <h3 class="skill-box__title">Tools &amp; Design</h3>
+                     <i class="ri-tools-line skill-box__corner-icon" aria-hidden="true"></i>
                   </div>
                   <div class="skills__items">
                      <div class="skill-chip"><img src="assets/img/skills-frontend-6.svg" alt="" width="20" height="20"><span>Git</span></div>
@@ -773,57 +716,75 @@
 
             <div class="certs__grid">
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">NPTEL</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">NPTEL</span>
+                     <span class="cert-card__type">Certification</span>
+                  </div>
                   <h3 class="cert-card__title">Programming in Java</h3>
-                  <span class="cert-card__type"><i class="ri-award-line" aria-hidden="true"></i> Certification</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">IBM SkillsBuild</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">IBM SkillsBuild</span>
+                     <span class="cert-card__type">Virtual Internship</span>
+                  </div>
                   <h3 class="cert-card__title">Generative AI and Cloud Computing Internship</h3>
-                  <span class="cert-card__type"><i class="ri-cloud-line" aria-hidden="true"></i> Virtual Internship</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">GTEC</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">GTEC</span>
+                     <span class="cert-card__type">Certification</span>
+                  </div>
                   <h3 class="cert-card__title">Python Programming</h3>
-                  <span class="cert-card__type"><i class="ri-award-line" aria-hidden="true"></i> Certification</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">Brainovision</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">Brainovision</span>
+                     <span class="cert-card__type">Bootcamp</span>
+                  </div>
                   <h3 class="cert-card__title">DSA DeepTech Bootcamp</h3>
-                  <span class="cert-card__type"><i class="ri-terminal-box-line" aria-hidden="true"></i> Bootcamp</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">Infosys Springboard</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">Infosys Springboard</span>
+                     <span class="cert-card__type">Certification</span>
+                  </div>
                   <h3 class="cert-card__title">Network Fundamentals</h3>
-                  <span class="cert-card__type"><i class="ri-award-line" aria-hidden="true"></i> Certification</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">Infosys Springboard</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">Infosys Springboard</span>
+                     <span class="cert-card__type">Certification</span>
+                  </div>
                   <h3 class="cert-card__title">Java Concepts</h3>
-                  <span class="cert-card__type"><i class="ri-award-line" aria-hidden="true"></i> Certification</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">ASAP Kerala</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">ASAP Kerala</span>
+                     <span class="cert-card__type">Bootcamp</span>
+                  </div>
                   <h3 class="cert-card__title">PyData Prodigy Python Boot Camp</h3>
-                  <span class="cert-card__type"><i class="ri-terminal-box-line" aria-hidden="true"></i> Bootcamp</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">HACKASTRA</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">HACKASTRA</span>
+                     <span class="cert-card__type">Hackathon</span>
+                  </div>
                   <h3 class="cert-card__title">HACKASTRA Hackathon</h3>
-                  <span class="cert-card__type"><i class="ri-flashlight-line" aria-hidden="true"></i> Hackathon</span>
                </article>
 
                <article class="cert-card spotlight-card">
-                  <span class="cert-card__issuer mono">Security Training</span>
+                  <div class="cert-card__top">
+                     <span class="cert-card__issuer mono">Security Training</span>
+                     <span class="cert-card__type">Certification</span>
+                  </div>
                   <h3 class="cert-card__title">Cyber First Responders</h3>
-                  <span class="cert-card__type"><i class="ri-shield-check-line" aria-hidden="true"></i> Certification</span>
                </article>
             </div>
          </div>
@@ -834,34 +795,38 @@
          <div class="container">
             <div class="section__header">
                <span class="section__eyebrow mono">06 / Contact</span>
-               <h2 class="section__title">Get In <span>Touch</span></h2>
+               <h2 class="section__title">Let's Build <span>Something Together</span></h2>
             </div>
 
             <div class="contact__highlights">
                <div class="contact__highlight-item spotlight-card">
                   <span class="contact__highlight-icon" aria-hidden="true"><i class="ri-mail-line"></i></span>
-                  <h3>Email</h3>
-                  <div class="contact__email-actions">
+                  <div class="contact__highlight-text">
+                     <span class="contact__highlight-label">Email</span>
                      <a href="mailto:sidharthsanthosh2004@gmail.com">sidharthsanthosh2004@gmail.com</a>
-                     <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address" title="Copy email">
-                        <i class="ri-file-copy-line" aria-hidden="true"></i>
-                     </button>
                   </div>
+                  <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address" title="Copy email">
+                     <i class="ri-file-copy-line" aria-hidden="true"></i>
+                  </button>
                </div>
 
                <div class="contact__highlight-item spotlight-card">
                   <span class="contact__highlight-icon" aria-hidden="true"><i class="ri-map-pin-line"></i></span>
-                  <h3>Location</h3>
-                  <span>Kerala, India</span>
+                  <div class="contact__highlight-text">
+                     <span class="contact__highlight-label">Location</span>
+                     <span>Kerala, India</span>
+                  </div>
                </div>
 
                <div class="contact__highlight-item spotlight-card">
                   <span class="contact__highlight-icon" aria-hidden="true"><i class="ri-links-line"></i></span>
-                  <h3>Social Profiles</h3>
-                  <div class="contact__highlight-links">
-                     <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer">GitHub</a>
-                     <span>·</span>
-                     <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <div class="contact__highlight-text">
+                     <span class="contact__highlight-label">Social Profiles</span>
+                     <div class="contact__highlight-links">
+                        <a href="https://github.com/Sidharth-Santhosh" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <span>·</span>
+                        <a href="https://www.linkedin.com/in/sidharth-santhosh-104b30290/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                     </div>
                   </div>
                </div>
             </div>
@@ -869,31 +834,32 @@
             <form class="contact__form spotlight-card" id="contact-form" novalidate>
                <div class="contact__row">
                   <div class="contact__field">
-                     <label for="user_name" class="contact__label">Name</label>
-                     <input type="text" name="user_name" id="user_name" placeholder="Your name" required class="contact__input">
+                     <label for="user_name" class="contact__label">Your Name</label>
+                     <input type="text" name="user_name" id="user_name" placeholder="Sidharth Santhosh" required class="contact__input">
                   </div>
                   <div class="contact__field">
-                     <label for="user_email" class="contact__label">Email</label>
+                     <label for="user_email" class="contact__label">Email Address</label>
                      <input type="email" name="user_email" id="user_email" placeholder="you@example.com" required class="contact__input">
                   </div>
                </div>
 
                <div class="contact__field">
                   <label for="user_subject" class="contact__label">Subject</label>
-                  <input type="text" name="user_subject" id="user_subject" placeholder="Project inquiry or collaboration" required class="contact__input">
+                  <input type="text" name="user_subject" id="user_subject" placeholder="Internship, project, or collaboration..." required class="contact__input">
                </div>
 
                <div class="contact__field">
                   <label for="user_message" class="contact__label">Message</label>
-                  <textarea name="user_message" id="user_message" rows="5" placeholder="Write your message here..." required class="contact__input contact__textarea"></textarea>
+                  <textarea name="user_message" id="user_message" rows="5" placeholder="Write your message or inquiry here..." required class="contact__input contact__textarea"></textarea>
                </div>
 
-               <p class="contact__status" id="contact-message" role="status" aria-live="polite"></p>
-
-               <button type="submit" class="button button--primary contact__submit" id="contact-submit">
-                  <span>Send Message</span>
-                  <i class="ri-send-plane-line" aria-hidden="true"></i>
-               </button>
+               <div class="contact__form-footer">
+                  <p class="contact__status" id="contact-message" role="status" aria-live="polite"></p>
+                  <button type="submit" class="button button--primary contact__submit" id="contact-submit">
+                     <span>Send Message</span>
+                     <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                  </button>
+               </div>
             </form>
          </div>
       </section>
@@ -938,14 +904,14 @@
    <!--==================== FOOTER ====================-->
    <footer class="footer">
       <div class="footer__container container">
-         <div class="footer__top">
+         <div class="footer__top spotlight-card">
             <div class="footer__brand">
                <a href="#home" class="nav__logo">
                   <span class="nav__logo-badge" aria-hidden="true">S</span>
                   <span>Sidharth Santhosh</span>
                </a>
                <p class="footer__tagline">
-                  Computer Science Engineering Student &amp; Aspiring Full-Stack Developer · Kerala, India.
+                  CSE Student &amp; Aspiring Full-Stack Developer · Kerala, India.
                </p>
             </div>
 
@@ -992,6 +958,6 @@
    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
    <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js?v=9"></script>
+   <script src="assets/js/main.js?v=17"></script>
 </body>
 </html>
