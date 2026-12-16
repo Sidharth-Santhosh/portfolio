@@ -1,6 +1,3 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 /*=============== VARIABLES CSS ===============*/
 :root {
   --header-height: 4.5rem;
@@ -200,7 +197,7 @@ img {
   padding-block: 4.5rem 2rem;
 }
 
-main > section:not(#home) {
+main>section:not(#home) {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
 }
@@ -360,7 +357,6 @@ main > section:not(#home) {
 
 .button--outline {
   background-color: var(--container-color);
-  backdrop-filter: var(--glass-blur);
   color: var(--white-color);
   border: 1px solid var(--border-color);
 }
@@ -546,8 +542,7 @@ main > section:not(#home) {
   right: 4%;
   width: 560px;
   height: 560px;
-  background: radial-gradient(circle, rgba(225, 68, 61, 0.18) 0%, transparent 70%);
-  filter: blur(45px);
+  background: radial-gradient(circle, rgba(225, 68, 61, 0.15) 0%, rgba(225, 68, 61, 0.045) 45%, transparent 72%);
   pointer-events: none;
   z-index: -1;
 }
@@ -617,7 +612,6 @@ main > section:not(#home) {
   height: 42px;
   border-radius: var(--radius-sm);
   background-color: var(--container-color);
-  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
   color: var(--white-color);
   display: inline-flex;
@@ -848,8 +842,7 @@ main > section:not(#home) {
 .hero-hex__glow {
   position: absolute;
   inset: 2% -12% -6%;
-  background: radial-gradient(circle at 50% 56%, rgba(225, 68, 61, 0.36) 0%, rgba(225, 68, 61, 0.08) 54%, transparent 74%);
-  filter: blur(34px);
+  background: radial-gradient(circle at 50% 56%, rgba(225, 68, 61, 0.28) 0%, rgba(225, 68, 61, 0.09) 46%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -952,7 +945,6 @@ main > section:not(#home) {
   padding: 0.42rem 0.95rem;
   border-radius: 999px;
   background-color: var(--container-color);
-  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
   box-shadow: var(--glass-inset);
   font-size: var(--smaller-font-size);
@@ -1114,9 +1106,8 @@ main > section:not(#home) {
   font-weight: var(--font-medium);
   color: var(--text-color);
   background-color: var(--container-color);
-  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-color);
-  transition: all var(--transition);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
 .filter-btn:hover {

@@ -1,7 +1,7 @@
 /*=============== SHOW & CLOSE MOBILE MENU ===============*/
 const navMenu = document.getElementById('nav-menu'),
-      navToggle = document.getElementById('nav-toggle'),
-      navClose = document.getElementById('nav-close');
+   navToggle = document.getElementById('nav-toggle'),
+   navClose = document.getElementById('nav-close');
 
 const openMenu = () => {
    if (!navMenu) return;
@@ -194,18 +194,8 @@ const renderGitHubData = (user, repos) => {
    }
 };
 
-const loadGitHubLive = async () => {
-   const cacheKey = 'gh_live_cache_v1';
+const fetchGitHubData = async (cacheKey) => {
    try {
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-         const parsed = JSON.parse(cached);
-         if (Date.now() - parsed.ts < 10 * 60 * 1000) {
-            renderGitHubData(parsed.user, parsed.repos);
-            return;
-         }
-      }
-
       const [userRes, reposRes] = await Promise.all([
          fetch(`https://api.github.com/users/${GITHUB_USER}`),
          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=6`)
@@ -220,6 +210,36 @@ const loadGitHubLive = async () => {
       renderGitHubData(user, repos);
    } catch {
       renderGitHubData(null, []);
+   }
+};
+
+const loadGitHubLive = () => {
+   const cacheKey = 'gh_live_cache_v1';
+   try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+         const parsed = JSON.parse(cached);
+         if (Date.now() - parsed.ts < 30 * 60 * 1000) {
+            renderGitHubData(parsed.user, parsed.repos);
+            return;
+         }
+      }
+   } catch {
+      // Ignore storage access restrictions
+   }
+
+   const scheduleFetch = () => {
+      if ('requestIdleCallback' in window) {
+         requestIdleCallback(() => fetchGitHubData(cacheKey), { timeout: 1500 });
+      } else {
+         setTimeout(() => fetchGitHubData(cacheKey), 50);
+      }
+   };
+
+   if (document.readyState === 'complete') {
+      scheduleFetch();
+   } else {
+      window.addEventListener('load', scheduleFetch, { once: true });
    }
 };
 
@@ -297,6 +317,7 @@ const updateScrollEffects = (scrollY) => {
 };
 
 let lenis = null;
+let wakeLenis = () => {};
 
 if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
    lenis = new Lenis({
@@ -308,11 +329,45 @@ if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
 
    lenis.on('scroll', ({ scroll }) => updateScrollEffects(scroll));
 
-   const raf = (time) => {
-      if (!document.hidden) lenis.raf(time);
-      requestAnimationFrame(raf);
+   let rafId = 0;
+   let idleFrames = 0;
+
+   const stepLenis = (time) => {
+      rafId = 0;
+      if (document.hidden) return;
+      lenis.raf(time);
+      idleFrames = lenis.isScrolling ? 0 : idleFrames + 1;
+      if (idleFrames < 12) {
+         rafId = requestAnimationFrame(stepLenis);
+      }
    };
-   requestAnimationFrame(raf);
+
+   wakeLenis = () => {
+      if (document.hidden) return;
+      idleFrames = 0;
+      if (!rafId) rafId = requestAnimationFrame(stepLenis);
+   };
+
+   ['wheel', 'touchstart', 'touchmove', 'scroll'].forEach((evt) => {
+      window.addEventListener(evt, wakeLenis, { passive: true });
+   });
+
+   window.addEventListener('keydown', (event) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+         wakeLenis();
+      }
+   }, { passive: true });
+
+   document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+         cancelAnimationFrame(rafId);
+         rafId = 0;
+      } else if (!document.hidden) {
+         wakeLenis();
+      }
+   });
+
+   wakeLenis();
 } else {
    let scrollRaf = 0;
    window.addEventListener('scroll', () => {
@@ -330,6 +385,7 @@ window.addEventListener('resize', () => {
    resizeTimer = setTimeout(() => {
       measureLayout();
       updateScrollEffects(window.scrollY);
+      wakeLenis();
    }, 150);
 }, { passive: true });
 
@@ -337,6 +393,13 @@ window.addEventListener('load', () => {
    measureLayout();
    updateScrollEffects(window.scrollY);
 });
+
+if (document.fonts && document.fonts.ready) {
+   document.fonts.ready.then(() => {
+      measureLayout();
+      updateScrollEffects(window.scrollY);
+   });
+}
 
 updateScrollEffects(window.scrollY);
 
@@ -351,6 +414,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       closeMenu();
 
       if (lenis) {
+         wakeLenis();
          lenis.scrollTo(targetEl, { offset: -68, duration: 0.95 });
       } else {
          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
@@ -455,13 +519,13 @@ const PROJECTS_DATA = {
 };
 
 const modal = document.getElementById('project-modal'),
-      modalImage = document.getElementById('modal-image'),
-      modalCategory = document.getElementById('modal-category'),
-      modalTitle = document.getElementById('modal-title'),
-      modalDesc = document.getElementById('modal-desc'),
-      modalTags = document.getElementById('modal-tags'),
-      modalGithub = document.getElementById('modal-github'),
-      modalDemoNote = document.getElementById('modal-demo-note');
+   modalImage = document.getElementById('modal-image'),
+   modalCategory = document.getElementById('modal-category'),
+   modalTitle = document.getElementById('modal-title'),
+   modalDesc = document.getElementById('modal-desc'),
+   modalTags = document.getElementById('modal-tags'),
+   modalGithub = document.getElementById('modal-github'),
+   modalDemoNote = document.getElementById('modal-demo-note');
 
 let lastFocusedTrigger = null;
 
@@ -634,12 +698,18 @@ const revealGroups = [
 ];
 
 const revealElements = document.querySelectorAll(revealGroups.join(', '));
+const groupCounters = new WeakMap();
 revealElements.forEach((el) => {
    el.classList.add('reveal');
    const siblingGroup = el.parentElement;
    if (siblingGroup) {
-      const siblings = Array.from(siblingGroup.children).filter((child) => child.matches(el.tagName));
-      const index = siblings.indexOf(el);
+      let tagMap = groupCounters.get(siblingGroup);
+      if (!tagMap) {
+         tagMap = Object.create(null);
+         groupCounters.set(siblingGroup, tagMap);
+      }
+      const index = tagMap[el.tagName] || 0;
+      tagMap[el.tagName] = index + 1;
       if (index > 0) {
          el.style.setProperty('--reveal-delay', `${Math.min(index * 65, 300)}ms`);
       }
