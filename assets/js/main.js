@@ -466,7 +466,7 @@ const PROJECTS_DATA = {
       category: 'AI · React · Firebase',
       title: 'Leo AI — AI Chatbot',
       description: 'An interactive AI chatbot built with a React frontend, Firebase Authentication for user sign-in, and the Groq API for fast language model inference.',
-      image: 'assets/img/project-2.svg',
+      image: 'assets/img/project-2.webp',
       tags: ['React', 'Firebase Authentication', 'Groq API', 'JavaScript'],
       githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
       demoUrl: ''
@@ -609,6 +609,10 @@ if (copyEmailBtn && navigator.clipboard) {
 /*=============== CONTACT FORM & EMAILJS ===============*/
 const contactForm = document.getElementById('contact-form');
 const contactStatus = document.getElementById('contact-message');
+const contactSubmit = document.getElementById('contact-submit');
+const contactSubmitLabel = contactSubmit ? contactSubmit.querySelector('span') : null;
+const defaultSubmitText = contactSubmitLabel ? contactSubmitLabel.textContent : 'Send Message';
+let isSubmitting = false;
 
 const EMAILJS_CONFIG = {
    serviceId: 'service_frej9ma',
@@ -623,9 +627,25 @@ const setStatus = (text, type) => {
    if (type) contactStatus.classList.add(type);
 };
 
+const setSubmittingState = (submitting) => {
+   isSubmitting = submitting;
+   if (contactSubmit) {
+      contactSubmit.disabled = submitting;
+      if (submitting) {
+         contactSubmit.setAttribute('aria-busy', 'true');
+      } else {
+         contactSubmit.removeAttribute('aria-busy');
+      }
+   }
+   if (contactSubmitLabel) {
+      contactSubmitLabel.textContent = submitting ? 'Sending...' : defaultSubmitText;
+   }
+};
+
 if (contactForm) {
    contactForm.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
 
       const name = contactForm.user_name.value.trim();
       const email = contactForm.user_email.value.trim();
@@ -650,6 +670,7 @@ if (contactForm) {
          !EMAILJS_CONFIG.publicKey.startsWith('YOUR_');
 
       if (isEmailJsConfigured) {
+         setSubmittingState(true);
          setStatus('Sending message...', '');
          emailjs
             .sendForm(
@@ -664,6 +685,9 @@ if (contactForm) {
             })
             .catch(() => {
                setStatus('Could not send via EmailJS right now. Please try again later.', 'is-error');
+            })
+            .finally(() => {
+               setSubmittingState(false);
             });
       } else {
          const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
