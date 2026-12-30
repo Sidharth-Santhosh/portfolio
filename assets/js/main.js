@@ -502,7 +502,7 @@ const PROJECTS_DATA = {
       category: 'AI · RAG · FastAPI · React',
       title: 'AI Document Search & Chat (RAG)',
       description: 'An AI-powered document assistant built using Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in natural language, and receive intelligent, context-aware answers with source references using LangChain, FastAPI, React, Groq, and FAISS.',
-      image: 'assets/img/project-6.svg',
+      image: 'assets/img/project-6.webp',
       tags: ['Python', 'FastAPI', 'React', 'LangChain', 'FAISS', 'Groq AI', 'Firebase Auth'],
       githubUrl: 'https://github.com/Sidharth-Santhosh/AI-Document-Search-Chat-Application-RAG-Based-',
       demoUrl: ''
