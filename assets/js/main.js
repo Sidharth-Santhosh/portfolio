@@ -481,12 +481,12 @@ const PROJECTS_DATA = {
       demoUrl: ''
    },
    '04': {
-      category: 'Python Automation',
-      title: 'Python Automated Certificate Generator',
-      description: 'A Python automation script designed to generate personalized event and workshop certificates in bulk from template layouts and participant records.',
+      category: 'Next.js · TypeScript · Canvas Tool',
+      title: 'CERTIGEN — Bulk Certificate Generator',
+      description: 'The Bulk Certificate Generator is a web-based tool that automates certificate creation using an Excel file and a template. It allows customization of text (font, size, color, alignment) and generates certificates in bulk, downloadable as ZIP or PDF, saving time and effort.',
       image: 'assets/img/project-4.svg',
-      tags: ['Python', 'Automation', 'Batch Processing'],
-      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      tags: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Fabric.js', 'XLSX', 'jsPDF', 'JSZip'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh/CERTIGEN',
       demoUrl: ''
    },
    '05': {
