@@ -1,30 +1,28 @@
-# Responsive Portfolio Website Bianca
+# Sidharth Santhosh — Developer Portfolio
 
-This project is part of a step-by-step YouTube tutorial in which we build a responsive portfolio website Bianca from scratch using HTML, CSS and JavaScript.
+Personal developer portfolio for **Sidharth Santhosh**, Computer Science Engineering student (Class of 2027) at Adi Shankara Institute of Engineering and Technology, Kalady (APJ Abdul Kalam Technological University).
 
-## 🎬 [Watch the Demo & Code](https://youtu.be/JSFIGIA9Zrk) 
+## Features
 
-![preview img](/preview.png) 
+- Dark Obsidian & Crimson glass aesthetic with GPU-composited moving grid backdrop
+- Live GitHub profile & repositories feed (`@Sidharth-Santhosh`)
+- Interactive project showcase with category filtering and build details modal
+- Technical stack, internship experience, ACM leadership, and certifications sections
+- EmailJS-powered contact form with validation, cooldown, and `mailto:` fallback
+- Production security headers, CSP, and SRI hashes configured for Vercel in `vercel.json`
 
-## 📌 Project Features
-- Fully responsive portfolio website Bianca (Mobile First Methodology).
-- Clear and semantic HTML structure.
-- Use of CSS variables and modern JavaScript functions.
-- Smooth scrolling between sections.
-- Scroll animations.
-- Compatible with all modern browsers and devices.
-
-## 📦 Download the resources directly
-1. Click the green **code** button.
-2. Click **Download ZIP**.
-3. Extract the ZIP file and open the project in your code editor.
-
-## 📥 Clone or Fork the repository
-You can **clone** the repository to your local machine or **fork** it in your GitHub account to get all the project's resources.
+## Local Development
 
 ```bash
-# Clone the repository using HTTPS
-git clone https://github.com/bedimcode/responsive-porfolio-website-Bianca.git
+python -m http.server 8000
 ```
 
-Designed & developed with ❤️ by **[Bedimcode](https://www.youtube.com/@Bedimcode)** 
+Then open http://localhost:8000.
+
+## Deployment
+
+Configured for static deployment on Vercel with security headers in `vercel.json`:
+
+```bash
+vercel --prod
+```

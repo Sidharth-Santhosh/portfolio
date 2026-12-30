@@ -802,6 +802,10 @@ main>section:not(#home) {
   color: var(--white-color);
 }
 
+.gh-stat-box--handle strong {
+  font-size: 0.9rem;
+}
+
 .dev-card__footer {
   display: flex;
   align-items: center;
@@ -1762,6 +1766,12 @@ main>section:not(#home) {
   color: var(--first-color);
 }
 
+.contact__fallback-link {
+  color: var(--white-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .contact__submit:disabled {
   opacity: 0.65;
   cursor: not-allowed;
@@ -2129,4 +2139,29 @@ main>section:not(#home) {
   .section {
     padding-block: 5.5rem 2.5rem;
   }
+}
+
+/*=============== 404 PAGE ===============*/
+.not-found__main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.not-found__card {
+  max-width: 480px;
+  width: 100%;
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.not-found__title {
+  margin-bottom: 0.75rem;
+}
+
+.not-found__desc {
+  margin-bottom: 1.5rem;
 }

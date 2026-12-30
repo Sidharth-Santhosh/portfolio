@@ -4,6 +4,7 @@
    <meta charset="UTF-8">
    <meta name="description" content="Sidharth Santhosh — Computer Science Engineering student and aspiring Full-Stack Developer from Kerala, India. Building full-stack applications, AI systems, IoT prototypes, and digital products.">
    <meta name="robots" content="index, follow">
+   <meta name="referrer" content="strict-origin-when-cross-origin">
    <meta name="theme-color" content="#09090c">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -17,10 +18,10 @@
 
    <!--=============== GOOGLE FONTS & REMIXICONS ===============-->
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" integrity="sha384-9nYyW8wOH/oMyhFBYEGqS+nzETiSPqzhZrEb5AE7622JtfxHd/L4KCpkt2g4vTt2" crossorigin="anonymous">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css?v=22">
+   <link rel="stylesheet" href="assets/css/styles.css?v=23">
 
    <title>Sidharth Santhosh — Developer Portfolio</title>
 </head>
@@ -792,22 +793,22 @@
                <div class="contact__row">
                   <div class="contact__field">
                      <label for="user_name" class="contact__label">Your Name</label>
-                     <input type="text" name="user_name" id="user_name" placeholder="Your name" required class="contact__input">
+                     <input type="text" name="user_name" id="user_name" placeholder="Your name" maxlength="100" autocomplete="name" required class="contact__input">
                   </div>
                   <div class="contact__field">
                      <label for="user_email" class="contact__label">Email Address</label>
-                     <input type="email" name="user_email" id="user_email" placeholder="you@example.com" required class="contact__input">
+                     <input type="email" name="user_email" id="user_email" placeholder="you@example.com" maxlength="160" autocomplete="email" required class="contact__input">
                   </div>
                </div>
 
                <div class="contact__field">
                   <label for="user_subject" class="contact__label">Subject</label>
-                  <input type="text" name="user_subject" id="user_subject" placeholder="Internship, project, or collaboration..." required class="contact__input">
+                  <input type="text" name="user_subject" id="user_subject" placeholder="Internship, project, or collaboration..." maxlength="160" required class="contact__input">
                </div>
 
                <div class="contact__field">
                   <label for="user_message" class="contact__label">Message</label>
-                  <textarea name="user_message" id="user_message" rows="5" placeholder="Write your message or inquiry here..." required class="contact__input contact__textarea"></textarea>
+                  <textarea name="user_message" id="user_message" rows="5" placeholder="Write your message or inquiry here..." maxlength="3000" required class="contact__input contact__textarea"></textarea>
                </div>
 
                <div class="contact__form-footer">
@@ -909,15 +910,15 @@
    </a>
 
    <!--=============== LENIS SMOOTH SCROLL ===============-->
-   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
 
    <!--=============== TYPED JS ===============-->
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.min.js" defer></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.min.js" integrity="sha384-ui1KLq9LCz8ZQ/WrkOLeNYPlfVtIe6eL6YvVWFagvgCBkVnTOxTVddOwNbrqZ9H7" crossorigin="anonymous" defer></script>
 
    <!--=============== EMAIL JS ===============-->
-   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous" defer></script>
 
    <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js?v=31" defer></script>
+   <script src="assets/js/main.js?v=32" defer></script>
 </body>
 </html>

@@ -108,8 +108,18 @@ const quickGhMeta = document.getElementById('quick-gh-meta');
 const ghLiveSummary = document.getElementById('gh-live-summary');
 const ghReposGrid = document.getElementById('gh-repos-grid');
 
+const isSafeHttpUrl = (value) => {
+   if (typeof value !== 'string' || !value.trim()) return false;
+   try {
+      const parsed = new URL(value, window.location.origin);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+   } catch {
+      return false;
+   }
+};
+
 const renderGitHubData = (user, repos) => {
-   if (user && user.avatar_url && ghAvatarImg) {
+   if (user && isSafeHttpUrl(user.avatar_url) && ghAvatarImg) {
       ghAvatarImg.addEventListener('load', () => {
          ghAvatarImg.hidden = false;
          if (ghAvatarFallback) ghAvatarFallback.hidden = true;
@@ -127,28 +137,31 @@ const renderGitHubData = (user, repos) => {
 
    if (ghLiveSummary) {
       if (user) {
-         ghLiveSummary.innerHTML = `
-            <div class="gh-stat-grid">
-               <div class="gh-stat-box">
-                  <span class="mono">Public Repos</span>
-                  <strong>${user.public_repos ?? 0}</strong>
-               </div>
-               <div class="gh-stat-box">
-                  <span class="mono">Followers</span>
-                  <strong>${user.followers ?? 0}</strong>
-               </div>
-               <div class="gh-stat-box">
-                  <span class="mono">Following</span>
-                  <strong>${user.following ?? 0}</strong>
-               </div>
-               <div class="gh-stat-box">
-                  <span class="mono">Handle</span>
-                  <strong style="font-size:0.9rem">@${user.login}</strong>
-               </div>
-            </div>
-         `;
+         const grid = document.createElement('div');
+         grid.className = 'gh-stat-grid';
+         const stats = [
+            { label: 'Public Repos', value: String(user.public_repos ?? 0), isHandle: false },
+            { label: 'Followers', value: String(user.followers ?? 0), isHandle: false },
+            { label: 'Following', value: String(user.following ?? 0), isHandle: false },
+            { label: 'Handle', value: `@${user.login || GITHUB_USER}`, isHandle: true }
+         ];
+         stats.forEach(({ label, value, isHandle }) => {
+            const box = document.createElement('div');
+            box.className = isHandle ? 'gh-stat-box gh-stat-box--handle' : 'gh-stat-box';
+            const span = document.createElement('span');
+            span.className = 'mono';
+            span.textContent = label;
+            const strong = document.createElement('strong');
+            strong.textContent = value;
+            box.append(span, strong);
+            grid.appendChild(box);
+         });
+         ghLiveSummary.replaceChildren(grid);
       } else {
-         ghLiveSummary.innerHTML = '<p class="gh-live-loading mono">GitHub live stats unavailable offline. Visit github.com/Sidharth-Santhosh.</p>';
+         const offlineMsg = document.createElement('p');
+         offlineMsg.className = 'gh-live-loading mono';
+         offlineMsg.textContent = 'GitHub live stats unavailable offline. Visit github.com/Sidharth-Santhosh.';
+         ghLiveSummary.replaceChildren(offlineMsg);
       }
    }
 
@@ -157,7 +170,7 @@ const renderGitHubData = (user, repos) => {
          const frag = document.createDocumentFragment();
          repos.slice(0, 6).forEach((repo) => {
             const card = document.createElement('a');
-            card.href = repo.html_url;
+            card.href = isSafeHttpUrl(repo.html_url) ? repo.html_url : `https://github.com/${GITHUB_USER}`;
             card.target = '_blank';
             card.rel = 'noopener noreferrer';
             card.className = 'gh-repo-card';
@@ -166,7 +179,7 @@ const renderGitHubData = (user, repos) => {
             top.className = 'gh-repo-card__top';
             const title = document.createElement('span');
             title.className = 'gh-repo-card__name';
-            title.textContent = repo.name;
+            title.textContent = repo.name || 'Repository';
             const icon = document.createElement('i');
             icon.className = 'ri-arrow-right-up-line';
             icon.setAttribute('aria-hidden', 'true');
@@ -189,7 +202,10 @@ const renderGitHubData = (user, repos) => {
          });
          ghReposGrid.replaceChildren(frag);
       } else {
-         ghReposGrid.innerHTML = '<p class="gh-feed__status mono">Live GitHub repositories will load here when online.</p>';
+         const emptyStatus = document.createElement('p');
+         emptyStatus.className = 'gh-feed__status mono';
+         emptyStatus.textContent = 'Live GitHub repositories will load here when online.';
+         ghReposGrid.replaceChildren(emptyStatus);
       }
    }
 };
@@ -198,7 +214,7 @@ const fetchGitHubData = async (cacheKey) => {
    try {
       const [userRes, reposRes] = await Promise.all([
          fetch(`https://api.github.com/users/${GITHUB_USER}`),
-         fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=6`)
+         fetch(`https://api.github.com/users/${GITHUB_USER}/repos?type=owner&sort=pushed&per_page=6`)
       ]);
 
       const user = userRes.ok ? await userRes.json() : null;
@@ -530,12 +546,28 @@ const openProjectModal = (projectId, triggerEl) => {
    });
    modalTags.replaceChildren(frag);
 
-   modalGithub.href = project.githubUrl;
+   modalGithub.href = isSafeHttpUrl(project.githubUrl) ? project.githubUrl : `https://github.com/${GITHUB_USER}`;
 
-   if (project.demoUrl) {
-      modalDemoNote.innerHTML = `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="button button--outline"><span>Live Demo</span><i class="ri-external-link-line" aria-hidden="true"></i></a>`;
+   if (isSafeHttpUrl(project.demoUrl)) {
+      const demoLink = document.createElement('a');
+      demoLink.href = project.demoUrl;
+      demoLink.target = '_blank';
+      demoLink.rel = 'noopener noreferrer';
+      demoLink.className = 'button button--outline';
+      const demoLabel = document.createElement('span');
+      demoLabel.textContent = 'Live Demo';
+      const demoIcon = document.createElement('i');
+      demoIcon.className = 'ri-external-link-line';
+      demoIcon.setAttribute('aria-hidden', 'true');
+      demoLink.append(demoLabel, demoIcon);
+      modalDemoNote.replaceChildren(demoLink);
    } else {
-      modalDemoNote.innerHTML = '<i class="ri-information-line" aria-hidden="true"></i><span>Live demo URL placeholder — add deployed link when hosted</span>';
+      const infoIcon = document.createElement('i');
+      infoIcon.className = 'ri-information-line';
+      infoIcon.setAttribute('aria-hidden', 'true');
+      const infoText = document.createElement('span');
+      infoText.textContent = 'Live demo URL placeholder — add deployed link when hosted';
+      modalDemoNote.replaceChildren(infoIcon, infoText);
    }
 
    modal.hidden = false;
@@ -569,18 +601,34 @@ document.addEventListener('keydown', (event) => {
    if (event.key === 'Escape') {
       closeProjectModal();
       closeMenu();
+      return;
+   }
+
+   if (event.key === 'Tab' && modal && !modal.hidden) {
+      const focusables = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+         event.preventDefault();
+         last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+         event.preventDefault();
+         first.focus();
+      }
    }
 });
 
 /*=============== COPY EMAIL BUTTON ===============*/
 const copyEmailBtn = document.getElementById('copy-email-btn');
+const copyEmailIcon = copyEmailBtn ? copyEmailBtn.querySelector('i') : null;
 if (copyEmailBtn && navigator.clipboard) {
    copyEmailBtn.addEventListener('click', async () => {
       try {
          await navigator.clipboard.writeText('sidharthsanthosh2004@gmail.com');
-         copyEmailBtn.innerHTML = '<i class="ri-check-line" aria-hidden="true"></i>';
+         if (copyEmailIcon) copyEmailIcon.className = 'ri-check-line';
          setTimeout(() => {
-            copyEmailBtn.innerHTML = '<i class="ri-file-copy-line" aria-hidden="true"></i>';
+            if (copyEmailIcon) copyEmailIcon.className = 'ri-file-copy-line';
          }, 1800);
       } catch {
          // Ignore clipboard denial silently
@@ -595,6 +643,7 @@ const contactSubmit = document.getElementById('contact-submit');
 const contactSubmitLabel = contactSubmit ? contactSubmit.querySelector('span') : null;
 const defaultSubmitText = contactSubmitLabel ? contactSubmitLabel.textContent : 'Send Message';
 let isSubmitting = false;
+let submitCooldownUntil = 0;
 
 const EMAILJS_CONFIG = {
    serviceId: 'service_frej9ma',
@@ -602,11 +651,21 @@ const EMAILJS_CONFIG = {
    publicKey: '-7McOd3rLvig3Chrz'
 };
 
-const setStatus = (text, type) => {
+const setStatus = (text, type, fallbackUrl) => {
    if (!contactStatus) return;
-   contactStatus.textContent = text;
    contactStatus.classList.remove('is-success', 'is-error');
    if (type) contactStatus.classList.add(type);
+   if (fallbackUrl && isSafeHttpUrl(fallbackUrl) || (fallbackUrl && fallbackUrl.startsWith('mailto:'))) {
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = `${text} `;
+      const link = document.createElement('a');
+      link.href = fallbackUrl;
+      link.textContent = 'Send via Email App';
+      link.className = 'contact__fallback-link';
+      contactStatus.replaceChildren(msgSpan, link);
+   } else {
+      contactStatus.textContent = text;
+   }
 };
 
 const setSubmittingState = (submitting) => {
@@ -629,6 +688,11 @@ if (contactForm) {
       event.preventDefault();
       if (isSubmitting) return;
 
+      if (Date.now() < submitCooldownUntil) {
+         setStatus('Please wait a few seconds before sending another message.', 'is-error');
+         return;
+      }
+
       const name = contactForm.user_name.value.trim();
       const email = contactForm.user_email.value.trim();
       const subject = contactForm.user_subject.value.trim();
@@ -639,11 +703,19 @@ if (contactForm) {
          return;
       }
 
+      if (name.length > 100 || email.length > 160 || subject.length > 160 || message.length > 3000) {
+         setStatus('One or more fields exceed the allowed length.', 'is-error');
+         return;
+      }
+
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailPattern.test(email)) {
          setStatus('Please enter a valid email address.', 'is-error');
          return;
       }
+
+      const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailtoUrl = `mailto:sidharthsanthosh2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
 
       const isEmailJsConfigured =
          typeof emailjs !== 'undefined' &&
@@ -662,18 +734,17 @@ if (contactForm) {
                { publicKey: EMAILJS_CONFIG.publicKey }
             )
             .then(() => {
+               submitCooldownUntil = Date.now() + 10000;
                setStatus('Message sent successfully. Thank you for reaching out!', 'is-success');
                contactForm.reset();
             })
             .catch(() => {
-               setStatus('Could not send via EmailJS right now. Please try again later.', 'is-error');
+               setStatus('Could not send via EmailJS right now.', 'is-error', mailtoUrl);
             })
             .finally(() => {
                setSubmittingState(false);
             });
       } else {
-         const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-         const mailtoUrl = `mailto:sidharthsanthosh2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
          window.location.href = mailtoUrl;
          setStatus('Opening your email app to send to sidharthsanthosh2004@gmail.com...', 'is-success');
          contactForm.reset();
