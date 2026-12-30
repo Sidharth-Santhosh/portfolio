@@ -484,7 +484,7 @@ const PROJECTS_DATA = {
       category: 'Next.js · TypeScript · Canvas Tool',
       title: 'CERTIGEN — Bulk Certificate Generator',
       description: 'The Bulk Certificate Generator is a web-based tool that automates certificate creation using an Excel file and a template. It allows customization of text (font, size, color, alignment) and generates certificates in bulk, downloadable as ZIP or PDF, saving time and effort.',
-      image: 'assets/img/project-4.svg',
+      image: 'assets/img/project-4.webp',
       tags: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Fabric.js', 'XLSX', 'jsPDF', 'JSZip'],
       githubUrl: 'https://github.com/Sidharth-Santhosh/CERTIGEN',
       demoUrl: ''
