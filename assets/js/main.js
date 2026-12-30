@@ -490,15 +490,6 @@ const PROJECTS_DATA = {
       demoUrl: ''
    },
    '05': {
-      category: 'Web Application',
-      title: 'Event Management System',
-      description: 'A structured web application built to manage event listings, scheduling details, and participant coordination in a clean interface.',
-      image: 'assets/img/project-5.svg',
-      tags: ['HTML', 'CSS', 'JavaScript'],
-      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
-      demoUrl: ''
-   },
-   '06': {
       category: 'AI · RAG · FastAPI · React',
       title: 'AI Document Search & Chat (RAG)',
       description: 'An AI-powered document assistant built using Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in natural language, and receive intelligent, context-aware answers with source references using LangChain, FastAPI, React, Groq, and FAISS.',
@@ -507,7 +498,7 @@ const PROJECTS_DATA = {
       githubUrl: 'https://github.com/Sidharth-Santhosh/AI-Document-Search-Chat-Application-RAG-Based-',
       demoUrl: ''
    },
-   '07': {
+   '06': {
       category: 'AI · MCP · TypeScript · React',
       title: 'Twiggy Genie — Food Ordering AI over MCP',
       description: 'Twiggy Genie – An AI-powered food ordering platform using MCP that enables natural-language restaurant discovery, personalized recommendations, safe food ordering, smart cart management, and real-time order tracking.',
