@@ -511,7 +511,7 @@ const PROJECTS_DATA = {
       category: 'AI · MCP · TypeScript · React',
       title: 'Twiggy Genie — Food Ordering AI over MCP',
       description: 'Twiggy Genie – An AI-powered food ordering platform using MCP that enables natural-language restaurant discovery, personalized recommendations, safe food ordering, smart cart management, and real-time order tracking.',
-      image: 'assets/img/project-7.svg',
+      image: 'assets/img/project-7.webp',
       tags: ['MCP Server', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Groq AI'],
       githubUrl: 'https://github.com/Sidharth-Santhosh/Twiggy-Genie-order-food-from-any-AI-assistant-over-MCP-India-Open-Hackathon',
       demoUrl: ''
