@@ -508,12 +508,12 @@ const PROJECTS_DATA = {
       demoUrl: ''
    },
    '07': {
-      category: 'Experimental & Prototypes',
-      title: 'Way Together & Experimental Projects',
-      description: 'Way Together alongside experimental software and web prototypes built to explore new frameworks, IoT ideas, and full-stack patterns.',
+      category: 'AI · MCP · TypeScript · React',
+      title: 'Twiggy Genie — Food Ordering AI over MCP',
+      description: 'Twiggy Genie – An AI-powered food ordering platform using MCP that enables natural-language restaurant discovery, personalized recommendations, safe food ordering, smart cart management, and real-time order tracking.',
       image: 'assets/img/project-7.svg',
-      tags: ['Full-Stack Concepts', 'Prototyping', 'R&D'],
-      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
+      tags: ['MCP Server', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Groq AI'],
+      githubUrl: 'https://github.com/Sidharth-Santhosh/Twiggy-Genie-order-food-from-any-AI-assistant-over-MCP-India-Open-Hackathon',
       demoUrl: ''
    }
 };
