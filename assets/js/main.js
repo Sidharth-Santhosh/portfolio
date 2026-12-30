@@ -454,15 +454,6 @@ filterButtons.forEach((btn) => {
 /*=============== PROJECT DETAILS MODAL ===============*/
 const PROJECTS_DATA = {
    '01': {
-      category: 'AI & Systems',
-      title: 'Multi-Agent AI-Based Smart Industrial Energy Management and Predictive Maintenance System',
-      description: 'A multi-agent AI architecture focused on coordinating smart industrial energy usage alongside predictive maintenance monitoring workflows.',
-      image: 'assets/img/project-1.svg',
-      tags: ['Python', 'Multi-Agent AI', 'Energy Management', 'Predictive Maintenance'],
-      githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
-      demoUrl: ''
-   },
-   '02': {
       category: 'AI · React · Firebase',
       title: 'Leo AI — AI Chatbot',
       description: 'An interactive AI chatbot built with a React frontend, Firebase Authentication for user sign-in, and the Groq API for fast language model inference.',
@@ -471,7 +462,7 @@ const PROJECTS_DATA = {
       githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
       demoUrl: ''
    },
-   '03': {
+   '02': {
       category: 'MERN Stack · Genetic Algorithm',
       title: 'AI-Based Timetable Generator',
       description: 'An automated timetable generation application powered by a Genetic Algorithm on the MERN stack (MongoDB, Express.js, React, Node.js) to build conflict-free schedules.',
@@ -480,7 +471,7 @@ const PROJECTS_DATA = {
       githubUrl: 'https://github.com/Sidharth-Santhosh?tab=repositories',
       demoUrl: ''
    },
-   '04': {
+   '03': {
       category: 'Next.js · TypeScript · Canvas Tool',
       title: 'CERTIGEN — Bulk Certificate Generator',
       description: 'The Bulk Certificate Generator is a web-based tool that automates certificate creation using an Excel file and a template. It allows customization of text (font, size, color, alignment) and generates certificates in bulk, downloadable as ZIP or PDF, saving time and effort.',
@@ -489,7 +480,7 @@ const PROJECTS_DATA = {
       githubUrl: 'https://github.com/Sidharth-Santhosh/CERTIGEN',
       demoUrl: ''
    },
-   '05': {
+   '04': {
       category: 'AI · RAG · FastAPI · React',
       title: 'AI Document Search & Chat (RAG)',
       description: 'An AI-powered document assistant built using Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in natural language, and receive intelligent, context-aware answers with source references using LangChain, FastAPI, React, Groq, and FAISS.',
@@ -498,7 +489,7 @@ const PROJECTS_DATA = {
       githubUrl: 'https://github.com/Sidharth-Santhosh/AI-Document-Search-Chat-Application-RAG-Based-',
       demoUrl: ''
    },
-   '06': {
+   '05': {
       category: 'AI · MCP · TypeScript · React',
       title: 'Twiggy Genie — Food Ordering AI over MCP',
       description: 'Twiggy Genie – An AI-powered food ordering platform using MCP that enables natural-language restaurant discovery, personalized recommendations, safe food ordering, smart cart management, and real-time order tracking.',
