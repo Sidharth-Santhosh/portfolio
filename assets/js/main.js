@@ -726,11 +726,26 @@ if (contactForm) {
       if (isEmailJsConfigured) {
          setSubmittingState(true);
          setStatus('Sending message...', '');
+         const templateParams = {
+            name,
+            email,
+            title: subject,
+            subject,
+            message,
+            time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+            from_name: name,
+            from_email: email,
+            reply_to: email,
+            user_name: name,
+            user_email: email,
+            user_subject: subject,
+            user_message: message
+         };
          emailjs
-            .sendForm(
+            .send(
                EMAILJS_CONFIG.serviceId,
                EMAILJS_CONFIG.templateId,
-               '#contact-form',
+               templateParams,
                { publicKey: EMAILJS_CONFIG.publicKey }
             )
             .then(() => {
