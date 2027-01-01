@@ -64,7 +64,7 @@
       ]
     },
     {
-      "source": "/assets/(.*\\.pdf)",
+      "source": "/assets/Sidharth-Santhosh-Resume.pdf",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -73,10 +73,6 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Content-Type",
-          "value": "application/pdf"
         },
         {
           "key": "Content-Disposition",
